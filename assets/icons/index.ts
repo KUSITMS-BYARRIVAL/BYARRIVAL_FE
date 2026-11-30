@@ -67,6 +67,7 @@ export { default as ConsecutiveRewardsIcon } from "./consecutive-rewards.svg";
 export { default as DeleteIcon } from "./delete.svg";
 export { default as EditorPickIcon } from "./editor-pick.svg";
 export { default as EditorPickSmalltalkIcon } from "./editor-pick-smalltalk.svg";
+export { default as GiftIcon } from "./gift.svg";
 export { default as IdentificationIcon } from "./identification.svg";
 export { default as InspectionIcon } from "./inspection.svg";
 export { default as InspectionMonoIcon } from "./inspection-mono.svg";
