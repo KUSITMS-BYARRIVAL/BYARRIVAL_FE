@@ -56,10 +56,10 @@ export function SmalltalkScreen() {
         <View className="gap-2 border-b border-default bg-white p-5">
           <EditorPickSmalltalkIcon />
           <View className="gap-1.5">
-            {/* Figma는 22px Bold(140%·-2%)지만 같은 토큰이 없어 홈 인사말처럼 heading2-b(24px·135%)를 쓴다 */}
+            {/* Figma는 22px Bold(140%·-2%)지만 같은 토큰이 없어 홈 인사말과 같은 heading2-sb를 쓴다 */}
             <Text
               accessibilityRole="header"
-              className="text-primary text-heading2-b"
+              className="text-primary text-heading2-sb"
             >
               오늘 바로 쓰는 스몰토크
             </Text>
