@@ -5,20 +5,19 @@ import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { PostHogProvider } from "posthog-react-native";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 import { useRegisterPushToken } from "@/hooks/use-register-push-token";
 import { useTrackScreen } from "@/hooks/use-track-screen";
 import { posthog } from "@/lib/analytics";
 import { queryClient } from "@/lib/query-client";
 import { DialogHost } from "@/screens/_components/dialog-host";
+import { SplashOverlay } from "@/screens/_components/splash-overlay";
 import { ToastHost } from "@/screens/_components/toast-host";
 import { useAuthStore } from "@/stores/auth-store";
 
-// 폰트 로딩 · 저장된 세션 확인이 끝날 때까지 스플래시를 유지한다 (컴포넌트 밖, 모듈 스코프에서 호출해야 함)
+// 같은 배경의 SplashOverlay가 그려질 때까지 기본 스플래시를 유지한다 (컴포넌트 밖, 모듈 스코프에서 호출해야 함)
 SplashScreen.preventAutoHideAsync();
-// 스플래시에서 첫 화면으로 끊기지 않게 넘어가도록 (iOS만 지원)
-SplashScreen.setOptions({ fade: true });
 
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({
@@ -28,6 +27,7 @@ export default function RootLayout() {
     "Pretendard-Bold": require("@/assets/fonts/Pretendard-Bold.otf"),
   });
 
+  const [isSplashVisible, setIsSplashVisible] = useState(true);
   const isRestored = useAuthStore((state) => state.isRestored);
   const isLoggedIn = useAuthStore((state) => state.accessToken !== null);
   const isOnboarded = useAuthStore((state) => state.isOnboarded);
@@ -62,39 +62,48 @@ export default function RootLayout() {
       .catch(() => undefined);
   }, []);
 
-  useEffect(() => {
-    if (isReady) SplashScreen.hide();
-  }, [isReady]);
-
-  if (!isReady) return null;
-
   return (
-    // 화면은 Expo Router 경로로 직접 기록하고, 터치 자동 수집은 누른 글자가 함께 남아 끈다 (docs/analytics_events.md)
-    <PostHogProvider
-      client={posthog}
-      autocapture={{ captureScreens: false, captureTouches: false }}
-    >
-      <QueryClientProvider client={queryClient}>
-        {/* 세션에 맞는 그룹만 열어 둔다. 지금 그룹이 닫히면 redirectTo로 이동한다
+    <>
+      {isReady && (
+        // 화면은 Expo Router 경로로 직접 기록하고, 터치 자동 수집은 누른 글자가 함께 남아 끈다 (docs/analytics_events.md)
+        <PostHogProvider
+          client={posthog}
+          autocapture={{ captureScreens: false, captureTouches: false }}
+        >
+          <QueryClientProvider client={queryClient}>
+            {/* 세션에 맞는 그룹만 열어 둔다. 지금 그룹이 닫히면 redirectTo로 이동한다
           (지정하지 않으면 루트 첫 화면 '/'로 가는데, '/'는 홈 그룹 안이라 열려 있지 않을 때 찾을 수 없는 경로가 된다)
           iOS 스와이프 뒤로 가기는 막고 헤더 뒤로가기로만 이동한다. 하위 Stack은 이 옵션을 물려받지 않아 그룹 레이아웃마다 따로 둔다 */}
-        <Stack screenOptions={{ headerShown: false, gestureEnabled: false }}>
-          <Stack.Protected guard={!isLoggedIn} redirectTo={entry}>
-            <Stack.Screen name="(auth)" />
-          </Stack.Protected>
-          <Stack.Protected
-            guard={isLoggedIn && !isOnboarded}
-            redirectTo={entry}
-          >
-            <Stack.Screen name="(onboarding)" />
-          </Stack.Protected>
-          <Stack.Protected guard={isLoggedIn && isOnboarded} redirectTo={entry}>
-            <Stack.Screen name="(app)" />
-          </Stack.Protected>
-        </Stack>
-        <DialogHost />
-        <ToastHost />
-      </QueryClientProvider>
-    </PostHogProvider>
+            <Stack
+              screenOptions={{ headerShown: false, gestureEnabled: false }}
+            >
+              <Stack.Protected guard={!isLoggedIn} redirectTo={entry}>
+                <Stack.Screen name="(auth)" />
+              </Stack.Protected>
+              <Stack.Protected
+                guard={isLoggedIn && !isOnboarded}
+                redirectTo={entry}
+              >
+                <Stack.Screen name="(onboarding)" />
+              </Stack.Protected>
+              <Stack.Protected
+                guard={isLoggedIn && isOnboarded}
+                redirectTo={entry}
+              >
+                <Stack.Screen name="(app)" />
+              </Stack.Protected>
+            </Stack>
+            <DialogHost />
+            <ToastHost />
+          </QueryClientProvider>
+        </PostHogProvider>
+      )}
+      {isSplashVisible && (
+        <SplashOverlay
+          isAppReady={isReady}
+          onFinish={() => setIsSplashVisible(false)}
+        />
+      )}
+    </>
   );
 }
