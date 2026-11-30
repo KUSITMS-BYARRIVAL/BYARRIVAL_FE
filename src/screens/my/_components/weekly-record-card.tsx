@@ -24,7 +24,7 @@ export function WeeklyRecordCard({ weeklyMinutes }: WeeklyRecordCardProps) {
       {isEmpty ? (
         <View className="items-center p-2.5">
           <Text className="text-brand text-body2-m">
-            뉴스를 읽어주세요. 기록이 쌓여요
+            뉴스를 읽으면 기록이 시작돼요!
           </Text>
         </View>
       ) : (
