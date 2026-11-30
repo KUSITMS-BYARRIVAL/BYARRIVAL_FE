@@ -75,12 +75,8 @@ export function HomeScreen() {
               streakDays={home.data?.streakDays ?? 0}
               longestDays={streak.data?.longestStreak ?? 0}
             />
-            {/* [임시] 값은 '오늘 앱을 쓴 회원 수'인데 문구는 '지금 {출근}하는 사람' — 기획 확인 전 */}
             {home.data?.todayVisitorCount != null && (
-              <CommuterCountCard
-                count={home.data.todayVisitorCount}
-                commute={commute}
-              />
+              <CommuterCountCard count={home.data.todayVisitorCount} />
             )}
             <Button
               label={rideButton.label}
