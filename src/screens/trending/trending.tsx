@@ -93,7 +93,7 @@ export function TrendingScreen() {
           ) : isAggregating ? (
             <AchievementCard
               title="축하합니다! 당신은 1등 갓생러"
-              description="데이터를 집계중이에요"
+              description="데이터를 집계중입니다"
               userType={userType}
               orientation="vertical"
             />

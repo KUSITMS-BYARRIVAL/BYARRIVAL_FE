@@ -72,11 +72,11 @@ export function AchievementCard({
       <Bear width={BEAR_WIDTH[orientation]} userType={userType} />
       <View
         className={cn(
-          "gap-2",
+          "gap-1",
           horizontal ? "flex-1 items-end" : "items-center",
         )}
       >
-        <Text className="text-primary text-title2-sb">{title}</Text>
+        <Text className="text-primary text-title3-sb">{title}</Text>
         <Text
           className={cn(
             "text-brand text-body2-m",
