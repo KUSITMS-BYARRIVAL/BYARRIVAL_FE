@@ -1,5 +1,6 @@
 import {
   ConsecutiveRewardsIcon,
+  GiftIcon,
   InspectionIcon,
   PopularArticleIcon,
   SmallTalkIcon,
@@ -14,7 +15,7 @@ export const NOTIFICATION_TYPES = {
   STREAK_MILESTONE: { Icon: ConsecutiveRewardsIcon },
   STREAK_BREAK: { Icon: ConsecutiveRewardsIcon },
   SMALLTALK: { Icon: SmallTalkIcon },
-  SERVICE_NOTICE: { Icon: InspectionIcon },
+  SERVICE_NOTICE: { Icon: GiftIcon },
   TEST: { Icon: InspectionIcon },
   POPULAR_ARTICLE: { Icon: PopularArticleIcon },
 } satisfies Record<NotificationType, { Icon: typeof SubwayLineIcon }>;
