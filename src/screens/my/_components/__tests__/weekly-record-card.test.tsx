@@ -27,7 +27,7 @@ describe("WeeklyRecordCard", () => {
     async (weeklyMinutes) => {
       await render(<WeeklyRecordCard weeklyMinutes={weeklyMinutes} />);
       expect(
-        screen.getByText("뉴스를 읽어주세요. 기록이 쌓여요"),
+        screen.getByText("뉴스를 읽으면 기록이 시작돼요!"),
       ).toBeOnTheScreen();
       expect(screen.queryByText(/지난주보다/)).not.toBeOnTheScreen();
     },

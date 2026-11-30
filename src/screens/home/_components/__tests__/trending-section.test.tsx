@@ -133,9 +133,9 @@ describe("TrendingSection", () => {
         { label: "전체", jobGroup: null, isAggregating: true, articles: [] },
       ],
     });
-    expect(screen.queryByText("데이터를 집계중이에요")).toBeNull();
+    expect(screen.queryByText("데이터를 집계중입니다")).toBeNull();
     await user.press(allChip());
-    expect(screen.getByText("데이터를 집계중이에요")).toBeOnTheScreen();
+    expect(screen.getByText("데이터를 집계중입니다")).toBeOnTheScreen();
     expect(screen.queryByText("직군 기사 1")).toBeNull();
     expect(jobGroupChip()).toBeOnTheScreen();
     expect(allChip()).toBeOnTheScreen();

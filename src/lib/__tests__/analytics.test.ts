@@ -27,7 +27,7 @@ describe("analytics", () => {
   it("키가 없으면 비활성화 상태로 만든다", () => {
     const { PostHog } = loadAnalytics(undefined);
 
-    expect(PostHog).toHaveBeenCalledWith("", {
+    expect(PostHog).toHaveBeenCalledWith("disabled", {
       host: "https://us.i.posthog.com",
       disabled: true,
     });
@@ -36,7 +36,7 @@ describe("analytics", () => {
   it("키가 빈 문자열이어도 비활성화 상태로 만든다", () => {
     const { PostHog } = loadAnalytics("");
 
-    expect(PostHog).toHaveBeenCalledWith("", {
+    expect(PostHog).toHaveBeenCalledWith("disabled", {
       host: "https://us.i.posthog.com",
       disabled: true,
     });

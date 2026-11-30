@@ -53,8 +53,7 @@ export function ConditionScreen() {
             className="self-start"
           />
           <View className="gap-1.5">
-            {/* Figma Heading1/B(24px·140%·-2%)와 일치하는 토큰이 없어 가장 가까운 heading2-b를 쓴다 */}
-            <Text className="text-strong text-heading2-b">
+            <Text className="text-strong text-heading1-b">
               오늘은 어떤 컨디션인가요?
             </Text>
             <Text className="text-secondary text-body1-m">
