@@ -59,9 +59,8 @@ export function HomeScreen() {
       ) : (
         <ScrollView className="flex-1" contentContainerClassName="gap-9 p-5">
           <View className="gap-3.5">
-            <View className="gap-2">
-              {/* Figma는 22px Bold(140%·-2%)지만 같은 토큰이 없어 heading2-b(24px·135%)를 쓴다 */}
-              <Text className="text-primary text-heading2-b">
+            <View className="gap-1.5">
+              <Text className="text-primary text-heading2-sb">
                 {nickname}님 {getGreeting(new Date().getHours())}
               </Text>
               <Text className="text-secondary text-body2-m">
