@@ -54,13 +54,17 @@ describe("SplashOverlay", () => {
     expect(onFinish).toHaveBeenCalledTimes(1);
   });
 
-  it("재생이 도중에 끊기면 사라지지 않는다", async () => {
+  it("재생이 도중에 끊기면 바로 사라지지 않고, 3초가 지나면 사라진다", async () => {
     const onFinish = jest.fn();
     await render(<SplashOverlay isAppReady onFinish={onFinish} />);
 
     await act(() => fireEvent(lottie(), "animationFinish", true));
     await advance(1000);
     expect(onFinish).not.toHaveBeenCalled();
+
+    await advance(2000);
+    await advance(FADE_OUT_MS);
+    expect(onFinish).toHaveBeenCalledTimes(1);
   });
 
   it("애니메이션 재생에 실패해도 사라진다", async () => {

@@ -6,6 +6,8 @@ import { Animated } from "react-native";
 import { cn } from "@/lib/cn";
 
 const FADE_OUT_MS = 350;
+// 재생(1.9초)보다 길게. 앱이 준비됐는데 완료 콜백이 끝내 오지 않아도 앱을 가리지 않게 한다
+const MAX_WAIT_MS = 3000;
 
 type SplashOverlayProps = {
   isAppReady: boolean;
@@ -20,12 +22,19 @@ export function SplashOverlay({ isAppReady, onFinish }: SplashOverlayProps) {
 
   useEffect(() => {
     if (!isFadingOut) return;
+    // 페이드 도중 리렌더로 다시 시작되면 앞 애니메이션은 finished=false로 끝난다. 그때 사라지지 않게 거른다
     Animated.timing(opacity, {
       toValue: 0,
       duration: FADE_OUT_MS,
       useNativeDriver: true,
-    }).start(() => onFinish());
+    }).start(({ finished }) => finished && onFinish());
   }, [isFadingOut, opacity, onFinish]);
+
+  useEffect(() => {
+    if (!isAppReady) return;
+    const timer = setTimeout(() => setIsAnimationDone(true), MAX_WAIT_MS);
+    return () => clearTimeout(timer);
+  }, [isAppReady]);
 
   const handleAnimationDone = () => setIsAnimationDone(true);
 
