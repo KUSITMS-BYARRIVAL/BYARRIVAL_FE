@@ -26,7 +26,7 @@ describe("SplashOverlay", () => {
     await render(<SplashOverlay isAppReady={false} onFinish={jest.fn()} />);
     expect(SplashScreen.hide).not.toHaveBeenCalled();
 
-    fireEvent(screen.getByTestId("splash-overlay"), "layout", {
+    await fireEvent(screen.getByTestId("splash-overlay"), "layout", {
       nativeEvent: { layout: {} },
     });
     expect(SplashScreen.hide).toHaveBeenCalledTimes(1);
