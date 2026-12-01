@@ -8,6 +8,7 @@ import {
   ArrowRightLIcon,
   ArrowRightSIcon,
 } from "@/assets/icons";
+import { LoadingDots } from "@/components/loading-dots/loading-dots";
 import { cn } from "@/lib/cn";
 import { SEMANTIC } from "@/theme/colors";
 
@@ -93,6 +94,8 @@ type ButtonProps = Omit<PressableProps, "children"> & {
   color?: ButtonColor;
   size?: ButtonSize;
   className?: string;
+  /** 처리 중: 라벨 자리에 점 로딩을 보여주고 누를 수 없다 (배경색은 그대로) */
+  isLoading?: boolean;
 } & (
     | { icon?: "left" | "right"; leadingIcon?: never }
     | {
@@ -110,6 +113,7 @@ export function Button({
   leadingIcon,
   disabled,
   className,
+  isLoading = false,
   accessibilityState,
   ...props
 }: ButtonProps) {
@@ -119,8 +123,14 @@ export function Button({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityState={{ ...accessibilityState, disabled: isDisabled }}
-      disabled={isDisabled}
+      // 로딩 점의 '불러오는 중'이 섞이지 않게 이름은 라벨로 고정한다
+      accessibilityLabel={label}
+      accessibilityState={{
+        ...accessibilityState,
+        disabled: isDisabled,
+        busy: isLoading,
+      }}
+      disabled={isDisabled || isLoading}
       className={cn(
         containerVariants({
           size,
@@ -141,9 +151,22 @@ export function Button({
             {pressed && <View className="absolute inset-0 bg-btn-pressed" />}
             {leadingIcon}
             {icon === "left" && ArrowIcon && <ArrowIcon color={iconColor} />}
-            <Text className={cn(LABEL_CLASS[size], TEXT_CLASS[contentColor])}>
+            {/* 라벨은 투명하게 남겨 버튼 너비와 스크린 리더 이름을 유지한다 */}
+            <Text
+              className={cn(
+                LABEL_CLASS[size],
+                TEXT_CLASS[contentColor],
+                isLoading && "opacity-0",
+              )}
+            >
               {label}
             </Text>
+            {isLoading && (
+              <LoadingDots
+                className="absolute inset-0"
+                dotClassName="bg-white"
+              />
+            )}
             {icon === "right" && ArrowIcon && <ArrowIcon color={iconColor} />}
           </>
         );
