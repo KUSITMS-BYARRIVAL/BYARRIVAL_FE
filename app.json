@@ -21,6 +21,10 @@
     "android": {
       "package": "com.byarrival.app",
       "googleServicesFile": "./google-services.json",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/icon.png",
+        "backgroundColor": "#55C88F"
+      },
       "predictiveBackGestureEnabled": false
     },
     "web": {
