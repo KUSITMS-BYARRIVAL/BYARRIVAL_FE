@@ -58,10 +58,6 @@ jest.mock("@/hooks/queries/use-get-categories", () => ({
     refetch: jest.fn(),
   }),
 }));
-// 사진 영역은 따로 테스트한다
-jest.mock("../_components/profile-photo", () => ({
-  ProfilePhoto: () => null,
-}));
 const mockLogout = jest.fn(
   (_: undefined, options?: { onSettled?: () => void }) =>
     options?.onSettled?.(),
@@ -106,6 +102,13 @@ describe("ProfileScreen", () => {
     mockMe = undefined;
     await render(<ProfileScreen />);
     expect(screen.getByText("내 정보를 불러오는 중이에요")).toBeOnTheScreen();
+  });
+
+  it("닉네임 옆 연필을 누르면 프로필 수정 화면으로 간다", async () => {
+    const user = userEvent.setup();
+    await render(<ProfileScreen />);
+    await user.press(screen.getByRole("button", { name: "프로필 수정" }));
+    expect(router.push).toHaveBeenCalledWith("/profile/edit");
   });
 
   it("고객센터는 카카오톡 오픈채팅 링크를 연다", async () => {
