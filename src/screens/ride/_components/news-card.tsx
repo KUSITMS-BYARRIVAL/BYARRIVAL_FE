@@ -67,7 +67,11 @@ export function NewsCard({
                 </Text>
               </View>
             </View>
-            <Text numberOfLines={2} className="text-primary text-title2-sb">
+            {/* 제목 줄 수와 상관없이 카드 높이를 맞추려고 2줄 높이로 고정한다 (title2 18px × 140% × 2) */}
+            <Text
+              numberOfLines={2}
+              className="min-h-[51px] text-primary text-title2-sb"
+            >
               {title}
             </Text>
           </View>
