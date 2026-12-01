@@ -1,7 +1,7 @@
 import { router } from "expo-router";
 import * as WebBrowser from "expo-web-browser";
 import type { ReactNode } from "react";
-import { Linking, ScrollView, Text, View } from "react-native";
+import { Linking, Pressable, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import {
@@ -14,6 +14,7 @@ import {
   LocationIcon,
   LogoutIcon,
   PaperIcon,
+  PenIcon,
   SubwayMonoIcon,
 } from "@/assets/icons";
 import { ButtonCard } from "@/components/button-card/button-card";
@@ -30,7 +31,7 @@ import { useDialogStore } from "@/stores/dialog-store";
 import { fromJobGroupCode, fromTravelType } from "@/types/user/user.mappers";
 import type { UserMeResponse } from "@/types/user/user.types";
 
-import { ProfilePhoto } from "./_components/profile-photo";
+import { ProfileAvatar } from "./_components/profile-avatar";
 import { UserMeState } from "./_components/user-me-state";
 import { useNotificationToggle } from "./_hooks/use-notification-toggle";
 
@@ -93,9 +94,16 @@ function ProfileContent({ me }: { me: UserMeResponse }) {
   return (
     <>
       <View className="items-center gap-3.5">
-        <ProfilePhoto imageUrl={me.profileImageUrl} />
-        {/* TODO: 닉네임 수정 화면이 없어 눌러도 반응 없는 연필 아이콘은 뺐다. 수정 화면이 생기면 다시 넣는다 */}
-        <Text className="text-strong text-title1-sb">{me.nickname}</Text>
+        <ProfileAvatar uri={me.profileImageUrl} />
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="프로필 수정"
+          className="flex-row items-center gap-0.5"
+          onPress={() => router.push("/profile/edit")}
+        >
+          <Text className="text-strong text-title1-sb">{me.nickname}</Text>
+          <PenIcon />
+        </Pressable>
       </View>
       <View className="gap-9">
         <ButtonCard>
