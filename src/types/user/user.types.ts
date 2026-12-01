@@ -103,3 +103,6 @@ export type RegionSidoResponse = {
   fullName: string;
   sigungus: SigunguResponse[];
 };
+
+/** 프로필 사진 업로드용 이미지 (앨범에서 고른 파일, Swagger에서는 multipart image) */
+export type ProfileImageFile = { uri: string; mimeType: string };

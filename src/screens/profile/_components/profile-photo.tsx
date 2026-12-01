@@ -1,34 +1,39 @@
-import { Image } from "expo-image";
 import { useRef, useState } from "react";
-import { Platform, Pressable, Text } from "react-native";
+import { Platform, Pressable, Text, View } from "react-native";
 
-import { ProfileLargeIcon } from "@/assets/icons";
+import { CameraIcon } from "@/assets/icons";
 import { BottomSheet } from "@/components/bottom-sheet/bottom-sheet";
-import { useChangeProfileImage } from "@/hooks/mutations/use-change-profile-image";
-import { useDeleteProfileImage } from "@/hooks/mutations/use-delete-profile-image";
 import { pickSquareImage } from "@/lib/pick-image";
 import { useToastStore } from "@/stores/toast-store";
+import type { ProfileImageFile } from "@/types/user/user.types";
+
+import { ProfileAvatar } from "./profile-avatar";
 
 type ProfilePhotoProps = {
-  imageUrl: string | null;
+  uri: string | null;
+  onPick: (image: ProfileImageFile) => void;
+  onReset: () => void;
+  disabled?: boolean;
 };
 
-// [임시] 시안이 없어 사진을 누르면 '앨범에서 선택' / '기본 이미지로 변경' 시트를 띄운다
-// (PUT · DELETE /users/me/profile-image). 실패는 전역 토스트
-export function ProfilePhoto({ imageUrl }: ProfilePhotoProps) {
+// Figma 프로필 수정하기: 사진 + 카메라 버튼. 저장은 화면의 [저장하기]가 한다
+// [임시] 카메라 버튼 시트는 시안이 없어 '앨범에서 선택' / '기본 이미지로 변경'으로 둔다
+export function ProfilePhoto({
+  uri,
+  onPick,
+  onReset,
+  disabled = false,
+}: ProfilePhotoProps) {
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   // 앨범을 열 때는 시트를 페이드 없이 바로 닫는다
   const [isPicking, setIsPicking] = useState(false);
   const isPickPendingRef = useRef(false);
-  const { mutate: change, isPending: isChanging } = useChangeProfileImage();
-  const { mutate: remove, isPending: isRemoving } = useDeleteProfileImage();
-  const isSaving = isChanging || isRemoving;
   const showToast = useToastStore((state) => state.showToast);
 
   const pick = async () => {
     try {
       const image = await pickSquareImage();
-      if (image) change(image);
+      if (image) onPick(image);
     } catch {
       showToast({ message: "사진을 불러오지 못했어요" });
     }
@@ -44,28 +49,20 @@ export function ProfilePhoto({ imageUrl }: ProfilePhotoProps) {
 
   return (
     <>
+      {/* 사진과 카메라 버튼 어디를 눌러도 시트를 연다 */}
       <Pressable
         accessibilityRole="button"
         accessibilityLabel="프로필 사진 바꾸기"
-        accessibilityState={{ busy: isSaving }}
-        disabled={isSaving}
-        className={isSaving ? "opacity-50" : undefined}
+        disabled={disabled}
         onPress={() => {
           setIsPicking(false);
           setIsSheetOpen(true);
         }}
       >
-        {imageUrl ? (
-          <Image
-            source={imageUrl}
-            accessibilityIgnoresInvertColors
-            // expo-image는 NativeWind className을 받지 않아 style로 지정 (기본 아이콘과 같은 80, rounded-full)
-            style={{ width: 80, height: 80, borderRadius: 40 }}
-            contentFit="cover"
-          />
-        ) : (
-          <ProfileLargeIcon />
-        )}
+        <ProfileAvatar uri={uri} />
+        <View className="absolute -right-2 bottom-0 size-8 items-center justify-center rounded-full bg-grey-50">
+          <CameraIcon />
+        </View>
       </Pressable>
       <BottomSheet
         visible={isSheetOpen}
@@ -73,7 +70,7 @@ export function ProfilePhoto({ imageUrl }: ProfilePhotoProps) {
         onClose={() => setIsSheetOpen(false)}
         buttonLabel="취소"
         onButtonPress={() => setIsSheetOpen(false)}
-        animationType={isPicking ? "none" : "fade"}
+        animationType={isPicking ? "none" : "slide"}
         onDismiss={() => {
           if (!isPickPendingRef.current) return;
           isPickPendingRef.current = false;
@@ -87,13 +84,13 @@ export function ProfilePhoto({ imageUrl }: ProfilePhotoProps) {
         >
           <Text className="text-primary text-body1-m">앨범에서 선택</Text>
         </Pressable>
-        {imageUrl && (
+        {uri && (
           <Pressable
             accessibilityRole="button"
             className="h-14 justify-center px-5"
             onPress={() => {
               setIsSheetOpen(false);
-              remove();
+              onReset();
             }}
           >
             <Text className="text-danger text-body1-m">기본 이미지로 변경</Text>

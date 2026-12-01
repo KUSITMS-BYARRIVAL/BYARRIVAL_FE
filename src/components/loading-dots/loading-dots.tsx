@@ -9,9 +9,14 @@ const DIM_OPACITY = 0.3;
 
 type LoadingDotsProps = {
   className?: string;
+  /** 점 색 (배경색 클래스). 어두운 버튼 위에서는 bg-white */
+  dotClassName?: string;
 };
 
-export function LoadingDots({ className }: LoadingDotsProps) {
+export function LoadingDots({
+  className,
+  dotClassName = "bg-green-500",
+}: LoadingDotsProps) {
   const [opacities] = useState(() =>
     Array.from({ length: DOT_COUNT }, () => new Animated.Value(DIM_OPACITY)),
   );
@@ -45,7 +50,7 @@ export function LoadingDots({ className }: LoadingDotsProps) {
     >
       {opacities.map((opacity, i) => (
         <Animated.View key={i} style={{ opacity }}>
-          <View className="size-2.5 rounded-full bg-green-500" />
+          <View className={cn("size-2.5 rounded-full", dotClassName)} />
         </Animated.View>
       ))}
     </View>

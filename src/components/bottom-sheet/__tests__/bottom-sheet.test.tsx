@@ -1,9 +1,11 @@
 import {
+  act,
   fireEvent,
   render,
   screen,
   userEvent,
 } from "@testing-library/react-native";
+import type { ComponentProps } from "react";
 import { Text } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
@@ -36,6 +38,23 @@ async function renderSheet(visible = true) {
     },
   );
   return { onClose, onButtonPress, onDismiss };
+}
+
+function Sheet(props: Partial<ComponentProps<typeof BottomSheet>>) {
+  return (
+    <SafeAreaProvider initialMetrics={METRICS}>
+      <BottomSheet
+        visible
+        title="정렬"
+        onClose={jest.fn()}
+        buttonLabel="적용"
+        onButtonPress={jest.fn()}
+        {...props}
+      >
+        <Text>본문</Text>
+      </BottomSheet>
+    </SafeAreaProvider>
+  );
 }
 
 describe("BottomSheet", () => {
@@ -95,5 +114,53 @@ describe("BottomSheet", () => {
   it("visible이 false면 렌더하지 않는다", async () => {
     await renderSheet(false);
     expect(screen.queryByText("정렬")).toBeNull();
+  });
+
+  describe("닫힘 애니메이션", () => {
+    beforeEach(() => jest.useFakeTimers());
+    afterEach(() => jest.useRealTimers());
+
+    it("닫으면 내려가는 애니메이션이 끝난 뒤에 사라진다", async () => {
+      const { rerender } = await render(<Sheet />);
+      await act(() => jest.runAllTimers());
+      await rerender(<Sheet visible={false} />);
+      expect(screen.getByText("정렬")).toBeOnTheScreen();
+      await act(() => jest.runAllTimers());
+      expect(screen.queryByText("정렬")).toBeNull();
+    });
+
+    it("animationType이 none이면 닫을 때 바로 사라진다", async () => {
+      const { rerender } = await render(<Sheet />);
+      await act(() => jest.runAllTimers());
+      await rerender(<Sheet visible={false} animationType="none" />);
+      expect(screen.queryByText("정렬")).toBeNull();
+    });
+
+    it("닫히는 중에 다시 열면 사라지지 않는다", async () => {
+      const { rerender } = await render(<Sheet />);
+      await act(() => jest.runAllTimers());
+      await rerender(<Sheet visible={false} />);
+      await rerender(<Sheet visible />);
+      await act(() => jest.runAllTimers());
+      expect(screen.getByText("정렬")).toBeOnTheScreen();
+    });
+
+    it("닫히는 중에는 버튼·딤을 눌러도 호출하지 않는다", async () => {
+      const onButtonPress = jest.fn();
+      const onClose = jest.fn();
+      const props = { onButtonPress, onClose };
+      const { rerender } = await render(<Sheet {...props} />);
+      await act(() => jest.runAllTimers());
+      await rerender(<Sheet {...props} visible={false} />);
+      await fireEvent.press(screen.getByText("적용"));
+      await fireEvent.press(
+        screen.getByRole("button", {
+          name: "배경 닫기",
+          includeHiddenElements: true,
+        }),
+      );
+      expect(onButtonPress).not.toHaveBeenCalled();
+      expect(onClose).not.toHaveBeenCalled();
+    });
   });
 });

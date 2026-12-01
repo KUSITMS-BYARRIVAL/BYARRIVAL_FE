@@ -55,6 +55,40 @@ describe("Button", () => {
     });
   });
 
+  describe("isLoading", () => {
+    it("로딩 중이면 점 로딩을 보여주고 진행 중으로 알린다", async () => {
+      await render(<Button label="저장하기" isLoading />);
+      expect(screen.getByLabelText("불러오는 중")).toBeOnTheScreen();
+      expect(screen.getByRole("button")).toBeBusy();
+    });
+
+    it("로딩 중에도 라벨은 투명하게 남겨 버튼 너비를 유지한다", async () => {
+      await render(<Button label="저장하기" isLoading />);
+      expect(screen.getByText("저장하기").props.className).toContain(
+        "opacity-0",
+      );
+    });
+
+    it("로딩 중이면 눌러도 onPress를 호출하지 않는다", async () => {
+      const onPress = jest.fn();
+      await render(<Button label="저장하기" isLoading onPress={onPress} />);
+      await fireEvent.press(screen.getByRole("button"));
+      expect(onPress).not.toHaveBeenCalled();
+    });
+
+    it("로딩 중이어도 배경은 비활성 색으로 바꾸지 않는다", async () => {
+      await render(<Button label="저장하기" color="neutral" isLoading />);
+      const { className } = screen.getByRole("button").props;
+      expect(className).toContain("bg-btn-neutral");
+      expect(className).not.toContain("bg-btn-disabled");
+    });
+
+    it("로딩이 아니면 점 로딩을 보여주지 않는다", async () => {
+      await render(<Button label="저장하기" />);
+      expect(screen.queryByLabelText("불러오는 중")).not.toBeOnTheScreen();
+    });
+  });
+
   describe("disabled", () => {
     it("disabled일 때 눌러도 onPress를 호출하지 않는다", async () => {
       const onPress = jest.fn();
