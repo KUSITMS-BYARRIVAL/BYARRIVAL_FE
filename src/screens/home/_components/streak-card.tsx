@@ -1,18 +1,14 @@
+import LottieView from "lottie-react-native";
 import { Pressable, type PressableProps, Text, View } from "react-native";
 
-import {
-  BearHomeOtherIllustration,
-  BearHomeStudentIllustration,
-  BearWorkerIllustration,
-  HomeStreakBackgroundIllustration,
-} from "@/assets/illustrations";
+import { HomeStreakBackgroundIllustration } from "@/assets/illustrations";
 import { cn } from "@/lib/cn";
 import type { UserType } from "@/stores/onboarding-store";
 
 const BEAR_BY_USER_TYPE = {
-  worker: BearWorkerIllustration,
-  student: BearHomeStudentIllustration,
-  other: BearHomeOtherIllustration,
+  worker: require("@/assets/lottie/bear_worker_bounce.json"),
+  student: require("@/assets/lottie/bear_home_student_bounce.json"),
+  other: require("@/assets/lottie/bear_home_other_bounce.json"),
 } satisfies Record<UserType, unknown>;
 
 type StreakCardProps = Omit<PressableProps, "children"> & {
@@ -34,7 +30,6 @@ export function StreakCard({
   className,
   ...props
 }: StreakCardProps) {
-  const Bear = BEAR_BY_USER_TYPE[userType];
   return (
     <Pressable
       accessibilityRole="button"
@@ -50,9 +45,19 @@ export function StreakCard({
             preserveAspectRatio="xMaxYMid slice"
             style={{ position: "absolute" }}
           />
-          <Bear
+          {/* Lottie 원본 크기(164×178, worker만 165×178)와 같게 잡는다 */}
+          <LottieView
             testID={`streak-bear-${userType}`}
-            style={{ position: "absolute", right: 0, top: 23 }}
+            source={BEAR_BY_USER_TYPE[userType]}
+            autoPlay
+            loop
+            style={{
+              position: "absolute",
+              right: 0,
+              top: 23,
+              width: 164,
+              height: 178,
+            }}
           />
           <View className="flex-1 justify-between p-5">
             <View className="gap-2">

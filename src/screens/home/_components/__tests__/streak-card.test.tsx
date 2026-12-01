@@ -2,6 +2,12 @@ import { render, screen, userEvent } from "@testing-library/react-native";
 
 import { StreakCard } from "../streak-card";
 
+// 네이티브 Lottie 대신 View로 바꿔 testID만 확인한다
+jest.mock("lottie-react-native", () => {
+  const { View } = jest.requireActual("react-native");
+  return { __esModule: true, default: View };
+});
+
 describe("StreakCard", () => {
   it("닉네임·유형별 길 이름·연속일·최장일을 보여주고 누르면 onPress를 호출한다", async () => {
     const user = userEvent.setup();
