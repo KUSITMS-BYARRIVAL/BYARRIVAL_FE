@@ -15,6 +15,7 @@ type ArchiveSkeletonProps = {
 export function ArchiveSkeleton({ tab }: ArchiveSkeletonProps) {
   return (
     <View
+      accessible
       accessibilityRole="progressbar"
       accessibilityLabel="불러오는 중"
       className="flex-1 gap-5 py-5"

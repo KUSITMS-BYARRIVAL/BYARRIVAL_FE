@@ -8,6 +8,7 @@ const CARD_COUNT = 3;
 export function SmalltalkSkeleton() {
   return (
     <View
+      accessible
       accessibilityRole="progressbar"
       accessibilityLabel="불러오는 중"
       className="gap-3.5 px-5"

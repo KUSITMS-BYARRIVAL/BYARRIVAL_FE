@@ -8,6 +8,7 @@ const CHIP_COUNT = 3;
 export function HomeSkeleton() {
   return (
     <View
+      accessible
       accessibilityRole="progressbar"
       accessibilityLabel="불러오는 중"
       className="flex-1 gap-9 p-5"

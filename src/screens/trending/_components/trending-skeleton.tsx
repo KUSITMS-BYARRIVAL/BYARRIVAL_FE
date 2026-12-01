@@ -8,6 +8,7 @@ const ROW_COUNT = 5;
 export function TrendingSkeleton() {
   return (
     <View
+      accessible
       accessibilityRole="progressbar"
       accessibilityLabel="불러오는 중"
       className="overflow-hidden rounded bg-white"

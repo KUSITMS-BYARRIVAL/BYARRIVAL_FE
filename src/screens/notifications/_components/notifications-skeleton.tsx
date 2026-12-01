@@ -8,6 +8,7 @@ const ROW_COUNT = 3;
 export function NotificationsSkeleton() {
   return (
     <View
+      accessible
       accessibilityRole="progressbar"
       accessibilityLabel="불러오는 중"
       className="pt-5"
