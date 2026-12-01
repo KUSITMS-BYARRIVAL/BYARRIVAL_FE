@@ -96,15 +96,15 @@ describe("useTrackScreen", () => {
     // 가드가 (app)을 닫으면 이동 직전 경로가 그 그룹의 첫 화면 '/'로 잡힌다
     const { rerender } = await renderHook(() => useTrackScreen("auth"));
 
-    setRoute("/intro");
+    setRoute("/sign-in");
     await rerender({});
 
     expect(screen).toHaveBeenCalledTimes(1);
-    expect(screen).toHaveBeenCalledWith("onboarding_intro");
+    expect(screen).toHaveBeenCalledWith("onboarding_login");
   });
 
-  it("로그인 중 거쳐 가는 인트로 경로는 기록하지 않는다", async () => {
-    setRoute("/intro");
+  it("로그인 중 거쳐 가는 로그인 화면 경로는 기록하지 않는다", async () => {
+    setRoute("/sign-in");
     const { rerender } = await renderHook(() => useTrackScreen("app"));
 
     setRoute("/");

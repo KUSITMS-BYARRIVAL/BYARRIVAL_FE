@@ -18,7 +18,6 @@ export { default as ConditionFaceDefaultIllustration } from "./condition-face-de
 export { default as ConditionFaceRainIllustration } from "./condition-face-rain.svg";
 export { default as ConditionFaceSunnyIllustration } from "./condition-face-sunny.svg";
 export { default as HomeStreakBackgroundIllustration } from "./home-streak-background.svg";
-export { default as IntroBackgroundIllustration } from "./intro-background.svg";
 export { default as LogoIllustration } from "./logo.svg";
 export { default as OnboardingCommuteOtherIllustration } from "./onboarding-commute-other.svg";
 export { default as OnboardingCommuteStudentIllustration } from "./onboarding-commute-student.svg";
