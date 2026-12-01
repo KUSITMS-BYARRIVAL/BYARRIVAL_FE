@@ -71,7 +71,7 @@ export function ProfilePhoto({
         onClose={() => setIsSheetOpen(false)}
         buttonLabel="취소"
         onButtonPress={() => setIsSheetOpen(false)}
-        animationType={isPicking ? "none" : "fade"}
+        animationType={isPicking ? "none" : "slide"}
         onDismiss={() => {
           if (!isPickPendingRef.current) return;
           isPickPendingRef.current = false;
