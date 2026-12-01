@@ -1,3 +1,4 @@
+import { Image } from "expo-image";
 import { useState } from "react";
 
 import { useChangeProfileImage } from "@/hooks/mutations/use-change-profile-image";
@@ -43,10 +44,12 @@ export function useSaveProfile() {
     }
     if (photo !== undefined) {
       try {
-        await (photo
+        const me = await (photo
           ? changeImage.mutateAsync(photo)
           : deleteImage.mutateAsync());
         isPhotoSaved = true;
+        // 새 사진을 미리 받아 둬야 돌아간 화면에 이전 사진이 잠깐 보이지 않는다 (실패해도 저장은 끝났으니 넘어간다)
+        if (me.profileImageUrl) await Image.prefetch(me.profileImageUrl);
       } catch {
         // 실패는 전역 토스트가 알린다
       }

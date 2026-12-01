@@ -45,6 +45,10 @@ const mockChangeImage = jest.fn();
 jest.mock("@/hooks/mutations/use-change-profile-image", () => ({
   useChangeProfileImage: () => ({ mutateAsync: mockChangeImage }),
 }));
+const mockPrefetch = jest.fn();
+jest.mock("expo-image", () => ({
+  Image: { prefetch: (url: string) => mockPrefetch(url) },
+}));
 jest.mock("@/hooks/mutations/use-delete-profile-image", () => ({
   useDeleteProfileImage: () => ({ mutateAsync: jest.fn() }),
 }));
@@ -115,6 +119,27 @@ describe("ProfileEditScreen", () => {
     expect(saveButton()).toBeBusy();
     await user.press(saveButton());
     expect(mockChangeImage).toHaveBeenCalledTimes(1);
+  });
+
+  it("새 사진을 미리 받아 둔 뒤에 돌아간다", async () => {
+    let finishPrefetch = () => {};
+    mockPrefetch.mockReturnValue(
+      new Promise<boolean>((resolve) => {
+        finishPrefetch = () => resolve(true);
+      }),
+    );
+    mockChangeImage.mockResolvedValue({
+      ...ME,
+      profileImageUrl: "https://cdn.test/new.jpg",
+    });
+    const user = userEvent.setup();
+    await render(<ProfileEditScreen />);
+    await user.press(screen.getByRole("button", { name: "사진 고르기" }));
+    await user.press(saveButton());
+    expect(mockPrefetch).toHaveBeenCalledWith("https://cdn.test/new.jpg");
+    expect(router.back).not.toHaveBeenCalled();
+    await act(async () => finishPrefetch());
+    await waitFor(() => expect(router.back).toHaveBeenCalled());
   });
 
   it("사진 저장이 실패하면 돌아가지 않고 화면에 남는다", async () => {
