@@ -6,13 +6,13 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { EditorPickSmalltalkIcon } from "@/assets/icons";
 import { Header } from "@/components/header/header";
-import { LoadingDots } from "@/components/loading-dots/loading-dots";
 import { useSaveSmalltalk } from "@/hooks/mutations/use-save-smalltalk";
 import { useUnsaveSmalltalk } from "@/hooks/mutations/use-unsave-smalltalk";
 import { useGetTodaySmalltalks } from "@/hooks/queries/use-get-today-smalltalks";
 import { track } from "@/lib/analytics";
 import { EditorPickSmalltalkCard } from "@/screens/_components/editor-pick-smalltalk-card";
 import { CATEGORY_KEY_BY_ID } from "@/screens/_constants";
+import { SmalltalkSkeleton } from "@/screens/smalltalk/_components/smalltalk-skeleton";
 
 // Figma 에디터픽_스몰토크: 홈 '오늘의 대화거리를 챙겨가요 > 더보기'로 들어오는 오늘의 스몰토크 목록
 export function SmalltalkScreen() {
@@ -69,7 +69,7 @@ export function SmalltalkScreen() {
           </View>
         </View>
         {isPending ? (
-          <LoadingDots className="py-10" />
+          <SmalltalkSkeleton />
         ) : smalltalks.length === 0 ? (
           // [임시] Empty UI 시안이 없어 문구만 보여준다 (조회 실패도 전역 토스트 후 여기로)
           <Text className="py-10 text-center text-tertiary text-body2-m">
