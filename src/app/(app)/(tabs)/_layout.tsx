@@ -49,7 +49,8 @@ export default function TabsLayout() {
       {/* SDK 58부터 레이아웃에 선언한 화면만 그려진다 */}
       <Tabs.Screen name="index" />
       <Tabs.Screen name="archive" />
-      <Tabs.Screen name="my" />
+      {/* 미리 그려 통계를 받아 두어, 탭을 눌렀을 때 로딩 점이 보이지 않게 한다 */}
+      <Tabs.Screen name="my" options={{ lazy: false }} />
     </Tabs>
   );
 }
