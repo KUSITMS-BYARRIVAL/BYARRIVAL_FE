@@ -38,6 +38,8 @@ export function Skeleton({ className }: SkeletonProps) {
             useNativeDriver: true,
           }),
         ]),
+        // 기본값이면 반복마다 생성값 0으로 돌아가 블록이 번쩍인다
+        { iterations: -1, resetBeforeIteration: false },
       ),
     ]);
     animation.start();
