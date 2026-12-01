@@ -20,6 +20,11 @@ import { toInterests } from "@/screens/_helpers";
 import { NicknamePreviewCard } from "@/screens/onboarding/_components/nickname-preview-card";
 import { useOnboardingStore } from "@/stores/onboarding-store";
 import { useToastStore } from "@/stores/toast-store";
+import {
+  NICKNAME_ERROR_CODE,
+  NICKNAME_MAX_LENGTH,
+  validateNickname,
+} from "@/utils/validate-nickname";
 
 import { DEFAULT_NICKNAME, ONBOARDING_STEPS } from "./_constants";
 import { toOnboardingDraft } from "./_helpers";
@@ -48,21 +53,6 @@ function useResumeOnboarding() {
     const interests = toInterests(onboarding.categoryIds, categories);
     if (interests.length > 0) hydrate({ interests });
   }, [onboarding, categories, hydrate]);
-}
-
-// 서버 닉네임 검사 실패 코드 (API 명세 USER-14)
-const NICKNAME_ERROR_CODE = "INVALID_NICKNAME";
-const NICKNAME_MAX_LENGTH = 10;
-const NICKNAME_MIN_LENGTH = 2;
-// 한글(조합 중인 자모 포함)·영문·숫자만 허용
-const NICKNAME_PATTERN = /^[가-힣ㄱ-ㅎㅏ-ㅣa-zA-Z0-9]*$/;
-
-/** 화면설계서 ONB-04 닉네임 규칙. 통과하면 null, 아니면 안내 문구 */
-function validateNickname(nickname: string): string | null {
-  if (!NICKNAME_PATTERN.test(nickname))
-    return "한글, 영문, 숫자만 쓸 수 있어요";
-  if (nickname.length < NICKNAME_MIN_LENGTH) return "2자 이상 입력해주세요";
-  return null;
 }
 
 export function NicknameScreen() {
