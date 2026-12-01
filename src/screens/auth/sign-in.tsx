@@ -1,6 +1,6 @@
-import { Image } from "expo-image";
 import { useFocusEffect } from "expo-router";
 import { setStatusBarStyle } from "expo-status-bar";
+import LottieView from "lottie-react-native";
 import { useEffect, useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -15,8 +15,6 @@ import { DevTokenLogin } from "@/screens/auth/_components/dev-token-login";
 import { SocialLoginButton } from "@/screens/auth/_components/social-login-button";
 import { useToastStore } from "@/stores/toast-store";
 import type { SocialLoginRequest } from "@/types/auth/auth.types";
-
-const heroImage = require("@/assets/images/login-hero.jpg");
 
 // Figma 지하철 안 곰 일러스트(393×559) 비율
 const HERO_ASPECT_RATIO = 393 / 559;
@@ -87,10 +85,11 @@ export function SignInScreen() {
         contentContainerStyle={{ paddingBottom: bottom }}
         bounces={false}
       >
-        <Image
-          source={heroImage}
-          contentFit="cover"
-          accessibilityIgnoresInvertColors
+        <LottieView
+          source={require("@/assets/lottie/login_subway.json")}
+          autoPlay
+          loop
+          resizeMode="cover"
           style={{ width: "100%", aspectRatio: HERO_ASPECT_RATIO }}
         />
         <View className="gap-9 pt-5">

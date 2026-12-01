@@ -2,6 +2,12 @@ import { render, screen, userEvent } from "@testing-library/react-native";
 
 import { StreakCard } from "../streak-card";
 
+// 네이티브 Lottie 대신 View로 바꿔 testID만 확인한다
+jest.mock("lottie-react-native", () => {
+  const { View } = jest.requireActual("react-native");
+  return { __esModule: true, default: View };
+});
+
 describe("StreakCard", () => {
   it("닉네임·유형별 길 이름·연속일·최장일을 보여주고 누르면 onPress를 호출한다", async () => {
     const user = userEvent.setup();
@@ -23,19 +29,23 @@ describe("StreakCard", () => {
     expect(onPress).toHaveBeenCalledTimes(1);
   });
 
-  it.each(["worker", "student", "other"] as const)(
-    "%s 유형이면 그 유형의 곰을 보여준다",
-    async (userType) => {
-      await render(
-        <StreakCard
-          nickname="출근러"
-          route="출근길"
-          userType={userType}
-          streakDays={0}
-          longestDays={0}
-        />,
-      );
-      expect(screen.getByTestId(`streak-bear-${userType}`)).toBeOnTheScreen();
-    },
-  );
+  it.each([
+    ["worker", require("@/assets/lottie/bear_worker_bounce.json")],
+    ["student", require("@/assets/lottie/bear_home_student_bounce.json")],
+    ["other", require("@/assets/lottie/bear_home_other_bounce.json")],
+  ] as const)("%s 유형이면 그 유형의 곰을 보여준다", async (userType, bear) => {
+    await render(
+      <StreakCard
+        nickname="출근러"
+        route="출근길"
+        userType={userType}
+        streakDays={0}
+        longestDays={0}
+      />,
+    );
+    expect(screen.getByTestId(`streak-bear-${userType}`)).toHaveProp(
+      "source",
+      bear,
+    );
+  });
 });

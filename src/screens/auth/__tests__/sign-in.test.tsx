@@ -13,6 +13,10 @@ import { SignInScreen } from "../sign-in";
 jest.mock("react-native-safe-area-context", () => ({
   useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
 }));
+jest.mock("lottie-react-native", () => {
+  const { View } = jest.requireActual("react-native");
+  return { __esModule: true, default: View };
+});
 jest.mock("expo-router", () => ({
   router: { replace: jest.fn() },
   useFocusEffect: jest.fn(),
