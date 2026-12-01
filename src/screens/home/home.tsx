@@ -7,13 +7,13 @@ import { SubwaySideIcon } from "@/assets/icons";
 import { AlarmButton } from "@/screens/_components/alarm-button";
 import { LogoHeader } from "@/screens/_components/logo-header";
 import { Button } from "@/components/button/button";
-import { LoadingDots } from "@/components/loading-dots/loading-dots";
 import { useGetHome } from "@/hooks/queries/use-get-home";
 import { useGetMe } from "@/hooks/queries/use-get-me";
 import { useGetStatsStreak } from "@/hooks/queries/use-get-stats-streak";
 import { posthog, track } from "@/lib/analytics";
 import { CommuterCountCard } from "@/screens/home/_components/commuter-count-card";
 import { EditorPickSection } from "@/screens/home/_components/editor-pick-section";
+import { HomeSkeleton } from "@/screens/home/_components/home-skeleton";
 import { StreakCard } from "@/screens/home/_components/streak-card";
 import { TrendingSection } from "@/screens/home/_components/trending-section";
 import { CATEGORY_KEY_BY_ID } from "@/screens/_constants";
@@ -55,7 +55,7 @@ export function HomeScreen() {
     <View className="flex-1 bg-default" style={{ paddingTop: top }}>
       <LogoHeader right={<AlarmButton />} />
       {isPending ? (
-        <LoadingDots className="flex-1" />
+        <HomeSkeleton />
       ) : (
         <ScrollView className="flex-1" contentContainerClassName="gap-9 p-5">
           <View className="gap-3.5">
