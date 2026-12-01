@@ -39,6 +39,19 @@ describe("UserMeState", () => {
     expect(refetch).toHaveBeenCalledTimes(1);
   });
 
+  it("다시 불러오기만 실패하면 기존 데이터로 children을 계속 그린다", async () => {
+    setQuery({
+      isPending: false,
+      isError: true,
+      data: { nickname: "홍길동" },
+    });
+
+    await renderState();
+
+    expect(screen.getByText("내 닉네임 홍길동")).toBeTruthy();
+    expect(screen.queryByText("내 정보를 불러오지 못했어요")).toBeNull();
+  });
+
   it("데이터가 있으면 children에 me를 넘겨 그린다", async () => {
     setQuery({
       isPending: false,
