@@ -12,6 +12,7 @@ export { default as BagIcon } from "./bag.svg";
 export { default as BookmarkIcon } from "./bookmark.svg";
 export { default as BusIcon } from "./bus.svg";
 export { default as CallIcon } from "./call.svg";
+export { default as CameraIcon } from "./camera.svg";
 export { default as CategoryCareerIcon } from "./category/career.svg";
 export { default as CategoryCareerSelectedIcon } from "./category/career-selected.svg";
 export { default as CategoryCounselIcon } from "./category/counsel.svg";
