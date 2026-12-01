@@ -3,6 +3,12 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { MySummaryHero } from "../my-summary-hero";
 
+jest.mock("lottie-react-native", () => {
+  const { View } = jest.requireActual("react-native");
+  return { __esModule: true, default: View };
+});
+jest.mock("expo-router", () => ({ useFocusEffect: jest.fn() }));
+
 const INITIAL_METRICS = {
   frame: { x: 0, y: 0, width: 390, height: 844 },
   insets: { top: 47, left: 0, right: 0, bottom: 34 },

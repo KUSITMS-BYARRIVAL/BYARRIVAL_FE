@@ -1,9 +1,11 @@
 import { Image } from "expo-image";
+import { useFocusEffect } from "expo-router";
+import LottieView from "lottie-react-native";
+import { useCallback, useRef } from "react";
 import { Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { ProfileIcon } from "@/assets/icons";
-import { MyHomeTrainIllustration } from "@/assets/illustrations";
 import { Header } from "@/components/header/header";
 
 import { ScrollDownIndicator } from "./scroll-down-indicator";
@@ -31,6 +33,15 @@ export function MySummaryHero({
   minHeight,
 }: MySummaryHeroProps) {
   const { top } = useSafeAreaInsets();
+  const trainRef = useRef<LottieView>(null);
+
+  // 탭은 화면을 유지해 autoPlay가 처음 한 번만 돌므로, 다시 들어올 때마다 처음부터 재생한다 (첫 진입은 뷰 준비 전일 수 있어 autoPlay가 맡음)
+  useFocusEffect(
+    useCallback(() => {
+      trainRef.current?.reset();
+      trainRef.current?.play();
+    }, []),
+  );
 
   return (
     // 배경이 상태 표시줄 뒤까지 이어지도록 여백은 안쪽에 준다
@@ -81,7 +92,14 @@ export function MySummaryHero({
       </View>
       {/* Figma 배경 프레임에서 문구 아래(y=367~)만 viewBox로 잘라 쓴다. 기기 너비에 맞춰 비율대로 늘어나고, 남는 높이는 위쪽 여백(mt-auto)이 흡수한다 */}
       <View className="mt-auto aspect-[393/396] w-full">
-        <MyHomeTrainIllustration width="100%" height="100%" />
+        {/* 열차가 들어와 멈추는 장면이라 반복하지 않는다 (반복하면 열차가 사라졌다 다시 들어옴) */}
+        <LottieView
+          ref={trainRef}
+          source={require("@/assets/lottie/home_train.json")}
+          autoPlay
+          loop={false}
+          style={{ width: "100%", height: "100%" }}
+        />
         <ScrollDownIndicator className="absolute bottom-[20px]" />
       </View>
     </View>
