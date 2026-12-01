@@ -28,7 +28,7 @@
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "output": "server"
+      "output": "single"
     },
     "plugins": [
       "expo-router",
