@@ -2,8 +2,15 @@ import * as Clipboard from "expo-clipboard";
 import { router, usePreventRemove } from "expo-router";
 import * as WebBrowser from "expo-web-browser";
 import { useQueryClient } from "@tanstack/react-query";
-import { useCallback, useEffect, useState } from "react";
+import {
+  type ComponentRef,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { Pressable, ScrollView, View } from "react-native";
+import Animated, { SlideInRight, SlideOutLeft } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { BookmarkIcon, ShareIcon } from "@/assets/icons";
@@ -71,6 +78,8 @@ type StopContentProps = {
 function StopContent({ routeId, totalStops, initialStop }: StopContentProps) {
   const { top, bottom } = useSafeAreaInsets();
   const [stopNumber, setStopNumber] = useState(initialStop);
+  // 완독하면 오늘 노선을 다시 받아 initialStop이 바뀌므로 처음 값을 따로 둔다
+  const [firstStop] = useState(initialStop);
   const { data: stop } = useGetStop(routeId, stopNumber);
   const { mutate: readStop } = useReadStop();
   const { mutate: saveArticle, isPending: isSaving } = useSaveArticle();
@@ -83,6 +92,12 @@ function StopContent({ routeId, totalStops, initialStop }: StopContentProps) {
   const [leaveTo, setLeaveTo] = useState<"home" | "arrival" | null>(null);
   // 앱에 출발 시각이 없어 이번에 정거장 화면에 들어온 뒤부터 잰다
   const [enteredAt] = useState(Date.now);
+  const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
+
+  // 정거장이 바뀌면 스크롤을 맨 위로 되돌린다
+  useEffect(() => {
+    scrollRef.current?.scrollTo({ y: 0, animated: false });
+  }, [stopNumber]);
 
   const confirmStop = () =>
     openDialog({
@@ -188,7 +203,16 @@ function StopContent({ routeId, totalStops, initialStop }: StopContentProps) {
               disabled={!isReady}
               onPress={handleSharePress}
             >
-              <ShareIcon color={SEMANTIC.icon["on-fill-muted"]} />
+              {/* 누르는 동안 저장된 북마크와 같은 브랜드 색으로 눌림을 보여준다 */}
+              {({ pressed }) => (
+                <ShareIcon
+                  color={
+                    pressed
+                      ? SEMANTIC.icon.brand
+                      : SEMANTIC.icon["on-fill-muted"]
+                  }
+                />
+              )}
             </Pressable>
             <Pressable
               accessibilityRole="button"
@@ -210,9 +234,8 @@ function StopContent({ routeId, totalStops, initialStop }: StopContentProps) {
           </>
         }
       />
-      {/* 정거장이 바뀌면 스크롤을 맨 위로 되돌린다 */}
       <ScrollView
-        key={stopNumber}
+        ref={scrollRef}
         className="flex-1"
         // 화면이 짧아 스크롤될 때 원문 보기가 다음 버튼에 붙지 않게
         contentContainerClassName="pb-5"
@@ -221,9 +244,16 @@ function StopContent({ routeId, totalStops, initialStop }: StopContentProps) {
           <ProgressStepper total={totalStops} current={stopNumber} />
         </View>
         {isReady ? (
-          <View className="px-5">
+          // 정거장이 바뀌면 이전 기사는 왼쪽으로 빠지고 새 기사가 오른쪽에서 들어온다 (처음 들어올 땐 화면 전환과 겹쳐 생략)
+          <Animated.View
+            key={stopNumber}
+            // reanimated Animated.View는 NativeWind className 적용이 확인되지 않아 px-5(20)를 style로 준다
+            style={{ paddingHorizontal: 20 }}
+            entering={stopNumber === firstStop ? undefined : SlideInRight}
+            exiting={SlideOutLeft}
+          >
             <StopArticle stop={stop} onOriginalPress={handleOriginalPress} />
-          </View>
+          </Animated.View>
         ) : (
           <LoadingDots className="py-20" />
         )}
