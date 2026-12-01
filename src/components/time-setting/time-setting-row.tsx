@@ -51,7 +51,10 @@ export function TimeSettingRow({
           onPress={onPress}
           className="h-full w-20 items-center justify-center rounded-sm bg-card-pressed px-3 py-2"
         >
-          <Text className="text-primary text-title2-sb">{clock}</Text>
+          {/* text-title2-sb의 행간(25.2px)이 들어가면 iOS가 남는 행간을 글자 위에 몰아 넣어 고정 높이 버튼 안에서 아래로 치우친다. 크기·굵기·자간만 토큰과 같게 지정 */}
+          <Text className="font-pretendard-semibold text-[18px] tracking-[-0.36px] text-primary">
+            {clock}
+          </Text>
         </Pressable>
       </View>
     </View>
