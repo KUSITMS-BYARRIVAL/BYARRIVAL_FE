@@ -36,6 +36,7 @@ export function JobGroupScreen() {
       {/* 화면설계서: 뒤로 → ONB-08 */}
       <Header onBack={() => router.back()} />
       <ScrollView
+        alwaysBounceVertical={false}
         className="flex-1"
         contentContainerClassName="gap-3.5 pt-3.5 pb-3"
       >

@@ -75,7 +75,10 @@ export function TermsScreen() {
 
   return (
     <View className="flex-1 bg-black" style={{ paddingTop: top }}>
-      <ScrollView contentContainerClassName="gap-5 pb-5">
+      <ScrollView
+        alwaysBounceVertical={false}
+        contentContainerClassName="gap-5 pb-5"
+      >
         <Image
           source={illustration}
           accessibilityIgnoresInvertColors

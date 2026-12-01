@@ -115,6 +115,7 @@ export function NicknameScreen() {
     >
       <Header onBack={goBack} />
       <ScrollView
+        alwaysBounceVertical={false}
         className="flex-1"
         contentContainerClassName="gap-5 pt-3.5"
         keyboardShouldPersistTaps="handled"
