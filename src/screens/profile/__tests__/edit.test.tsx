@@ -106,6 +106,17 @@ describe("ProfileEditScreen", () => {
     await waitFor(() => expect(router.back).toHaveBeenCalled());
   });
 
+  it("저장하는 동안 버튼에 로딩을 보여주고 다시 누를 수 없다", async () => {
+    mockChangeImage.mockReturnValue(new Promise(() => {}));
+    const user = userEvent.setup();
+    await render(<ProfileEditScreen />);
+    await user.press(screen.getByRole("button", { name: "사진 고르기" }));
+    await user.press(saveButton());
+    expect(saveButton()).toBeBusy();
+    await user.press(saveButton());
+    expect(mockChangeImage).toHaveBeenCalledTimes(1);
+  });
+
   it("사진 저장이 실패하면 돌아가지 않고 화면에 남는다", async () => {
     mockChangeImage.mockRejectedValue(new Error("실패"));
     const user = userEvent.setup();
