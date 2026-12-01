@@ -1,5 +1,6 @@
 import { render, screen, userEvent } from "@testing-library/react-native";
-import { router } from "expo-router";
+import { router, useFocusEffect } from "expo-router";
+import { BackHandler } from "react-native";
 
 import { useDialogStore } from "@/stores/dialog-store";
 import { useOnboardingStore } from "@/stores/onboarding-store";
@@ -101,6 +102,21 @@ describe("NicknameScreen", () => {
 
     options?.onConfirm();
     expect(mockLogout).toHaveBeenCalledTimes(1);
+  });
+
+  it("Android 뒤로가기를 누르면 앱을 닫지 않고 확인 다이얼로그를 띄운다", async () => {
+    useDialogStore.setState({ options: null, isVisible: false });
+    jest.mocked(useFocusEffect).mockImplementationOnce((effect) => effect());
+    const addListener = jest.spyOn(BackHandler, "addEventListener");
+    await render(<NicknameScreen />);
+
+    const onBackPress = addListener.mock.calls[0][1];
+    expect(onBackPress({ type: "hardwareBackPress", timeStamp: 0 })).toBe(true);
+    expect(useDialogStore.getState().options?.title).toBe(
+      "로그인 화면으로 돌아갈까요?",
+    );
+    expect(mockLogout).not.toHaveBeenCalled();
+    addListener.mockRestore();
   });
 
   it("입력한 닉네임을 미리보기에 바로 반영하고 다음 버튼을 활성화한다", async () => {
