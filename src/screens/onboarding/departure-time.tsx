@@ -93,7 +93,11 @@ export function DepartureTimeScreen() {
     <View className="flex-1 bg-default" style={{ paddingTop: top }}>
       {/* 화면설계서: 뒤로 → ONB-05, 고른 유형은 스토어에 남아 유지된다 */}
       <Header onBack={() => router.back()} />
-      <ScrollView className="flex-1" contentContainerClassName="gap-5 pt-3.5">
+      <ScrollView
+        alwaysBounceVertical={false}
+        className="flex-1"
+        contentContainerClassName="gap-5 pt-3.5"
+      >
         <ProgressStepper
           total={ONBOARDING_STEPS}
           current={3}

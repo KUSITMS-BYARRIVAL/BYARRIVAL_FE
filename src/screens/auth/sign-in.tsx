@@ -81,6 +81,7 @@ export function SignInScreen() {
     <View className="flex-1">
       {/* 작은 화면에서는 일러스트가 커서 로그인 버튼이 밀리므로 스크롤로 닿게 한다 */}
       <ScrollView
+        alwaysBounceVertical={false}
         className="flex-1 bg-black"
         contentContainerStyle={{ paddingBottom: bottom }}
         bounces={false}

@@ -1,6 +1,7 @@
-import { router } from "expo-router";
-import { useEffect, useRef } from "react";
+import { router, useFocusEffect } from "expo-router";
+import { useCallback, useEffect, useRef } from "react";
 import {
+  BackHandler,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -13,11 +14,13 @@ import { Button } from "@/components/button/button";
 import { Header } from "@/components/header/header";
 import { ProgressStepper } from "@/components/progress-stepper/progress-stepper";
 import { TextField } from "@/components/text-field/text-field";
+import { useLogout } from "@/hooks/mutations/use-logout";
 import { useUpdateOnboarding } from "@/hooks/mutations/use-update-onboarding";
 import { useGetCategories } from "@/hooks/queries/use-get-categories";
 import { useGetOnboarding } from "@/hooks/queries/use-get-onboarding";
 import { toInterests } from "@/screens/_helpers";
 import { NicknamePreviewCard } from "@/screens/onboarding/_components/nickname-preview-card";
+import { useDialogStore } from "@/stores/dialog-store";
 import { useOnboardingStore } from "@/stores/onboarding-store";
 import { useToastStore } from "@/stores/toast-store";
 import {
@@ -75,6 +78,34 @@ export function NicknameScreen() {
     (trimmed ? validateNickname(trimmed) : null) ?? fieldError;
   // 공백만 입력한 경우도 통과시키지 않는다
   const isValid = trimmed.length > 0 && !errorMessage;
+  // 온보딩 첫 화면이라 뒤로가면 로그아웃한다. 세션이 지워지면 가드가 로그인으로 보낸다
+  const { mutate: logout, isPending: isLoggingOut } = useLogout();
+  const openDialog = useDialogStore((state) => state.openDialog);
+  const goBack = useCallback(() => {
+    if (isLoggingOut) return;
+    openDialog({
+      title: "로그인 화면으로 돌아갈까요?",
+      description: "지금까지 입력한 내용은 저장되지 않아요.",
+      confirmLabel: "돌아가기",
+      onConfirm: () => logout(),
+      cancelLabel: "취소",
+      // onCancel이 없으면 취소 버튼이 안 나오고 Android 뒤로가기가 확인으로 동작한다
+      onCancel: () => {},
+    });
+  }, [isLoggingOut, logout, openDialog]);
+  // 스택 맨 아래라 Android 뒤로가기를 막지 않으면 앱이 종료된다
+  useFocusEffect(
+    useCallback(() => {
+      const subscription = BackHandler.addEventListener(
+        "hardwareBackPress",
+        () => {
+          goBack();
+          return true;
+        },
+      );
+      return () => subscription.remove();
+    }, [goBack]),
+  );
 
   return (
     <KeyboardAvoidingView
@@ -82,9 +113,9 @@ export function NicknameScreen() {
       behavior={Platform.OS === "ios" ? "padding" : undefined}
       style={{ paddingTop: top }}
     >
-      {/* 화면설계서: 뒤로 → ONB-03 약관 (약관 화면 전까지는 이전 화면) */}
-      <Header onBack={() => router.back()} />
+      <Header onBack={goBack} />
       <ScrollView
+        alwaysBounceVertical={false}
         className="flex-1"
         contentContainerClassName="gap-5 pt-3.5"
         keyboardShouldPersistTaps="handled"

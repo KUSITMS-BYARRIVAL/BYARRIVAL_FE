@@ -56,6 +56,7 @@ export function InterestsScreen() {
       {/* 화면설계서: 뒤로 → ONB-07 */}
       <Header onBack={() => router.back()} />
       <ScrollView
+        alwaysBounceVertical={false}
         className="flex-1"
         contentContainerClassName="gap-3.5 pt-3.5 pb-3"
       >

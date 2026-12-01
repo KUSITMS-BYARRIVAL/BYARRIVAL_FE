@@ -33,9 +33,9 @@ export default function RootLayout() {
   const isOnboarded = useAuthStore((state) => state.isOnboarded);
   const isTermsAgreed = useAuthStore((state) => state.isTermsAgreed);
   useRegisterPushToken();
-  // 세션에 맞는 첫 화면: 비로그인 → 인트로, 약관 미동의 → 약관, 온보딩 전 → 닉네임, 완료 → 홈
+  // 세션에 맞는 첫 화면: 비로그인 → 로그인, 약관 미동의 → 약관, 온보딩 전 → 닉네임, 완료 → 홈
   const entry = !isLoggedIn
-    ? "/intro"
+    ? "/sign-in"
     : !isOnboarded
       ? isTermsAgreed
         ? "/nickname"

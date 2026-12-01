@@ -9,7 +9,6 @@ export type ScreenGroup = "auth" | "onboarding" | "app";
 // 그룹별 경로 → PostHog 화면 이름. 이름 규칙 · 출처는 docs/analytics_events.md 「화면 이름」
 const SCREEN_NAMES: Record<ScreenGroup, Record<string, string>> = {
   auth: {
-    "/intro": "onboarding_intro",
     "/sign-in": "onboarding_login",
   },
   onboarding: {
