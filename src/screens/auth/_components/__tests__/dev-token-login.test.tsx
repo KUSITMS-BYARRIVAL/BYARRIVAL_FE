@@ -83,7 +83,7 @@ describe("DevTokenLogin", () => {
 
     await waitFor(() =>
       expect(useToastStore.getState().toast?.message).toBe(
-        "토큰으로 로그인하지 못했어요",
+        "토큰으로 로그인하지 못했어요.",
       ),
     );
     expect(useAuthStore.getState().accessToken).toBeNull();

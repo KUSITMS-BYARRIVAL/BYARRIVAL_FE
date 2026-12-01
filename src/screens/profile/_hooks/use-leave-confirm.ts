@@ -16,7 +16,7 @@ export function useLeaveConfirm(isDirty: boolean) {
   usePreventRemove(isDirty && !isLeaving, () =>
     openDialog({
       title: "저장하지 않고 나갈까요?",
-      description: "수정한 내용은 저장되지 않아요",
+      description: "수정한 내용은 저장되지 않아요.",
       confirmLabel: "나가기",
       onConfirm: () => setIsLeaving(true),
       cancelLabel: "취소",

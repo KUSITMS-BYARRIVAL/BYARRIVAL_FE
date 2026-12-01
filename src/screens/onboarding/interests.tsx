@@ -114,13 +114,13 @@ export function InterestsScreen() {
       >
         {isLoadingCategories && (
           <Text className="text-center text-tertiary text-body2-m">
-            관심 분야 목록을 불러오는 중이에요
+            관심 분야 목록을 불러오는 중이에요.
           </Text>
         )}
         {isCategoriesError && (
           <View className="items-center gap-1">
             <Text className="text-center text-tertiary text-body2-m">
-              관심 분야 목록을 불러오지 못했어요
+              관심 분야 목록을 불러오지 못했어요.
             </Text>
             <TextButton label="다시 시도" onPress={() => refetch()} />
           </View>

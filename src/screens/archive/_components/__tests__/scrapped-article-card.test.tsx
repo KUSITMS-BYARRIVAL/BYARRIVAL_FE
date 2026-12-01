@@ -48,7 +48,7 @@ describe("ScrappedArticleCard", () => {
         onBookmarkPress={onBookmarkPress}
       />,
     );
-    expect(screen.getByText("삭제된 기사예요")).toBeOnTheScreen();
+    expect(screen.getByText("삭제된 기사예요.")).toBeOnTheScreen();
     expect(screen.queryByText(ARTICLE.aiSummary)).not.toBeOnTheScreen();
     await user.press(screen.getByText(ARTICLE.title));
     expect(onPress).not.toHaveBeenCalled();

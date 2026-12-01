@@ -11,11 +11,11 @@ describe("validateNickname", () => {
   });
 
   it("공백·특수문자가 있으면 허용 문자 안내를 준다", () => {
-    expect(validateNickname("출 근")).toBe("한글, 영문, 숫자만 쓸 수 있어요");
-    expect(validateNickname("출근!")).toBe("한글, 영문, 숫자만 쓸 수 있어요");
+    expect(validateNickname("출 근")).toBe("한글, 영문, 숫자만 쓸 수 있어요.");
+    expect(validateNickname("출근!")).toBe("한글, 영문, 숫자만 쓸 수 있어요.");
   });
 
   it("2자 미만이면 길이 안내를 준다", () => {
-    expect(validateNickname("a")).toBe("2자 이상 입력해주세요");
+    expect(validateNickname("a")).toBe("2자 이상 입력해주세요.");
   });
 });

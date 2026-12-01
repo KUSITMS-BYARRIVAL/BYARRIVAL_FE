@@ -20,7 +20,7 @@ import { toHHmm } from "@/types/user/user.mappers";
 
 import { COMMUTE_ILLUSTRATIONS, ONBOARDING_STEPS } from "./_constants";
 
-const DENIED_MESSAGE = "마이 > 알림에서 언제든 켤 수 있어요";
+const DENIED_MESSAGE = "마이 > 알림에서 언제든 켤 수 있어요.";
 
 // Figma 지하철 좌석 일러스트(393×279) 비율
 const ILLUSTRATION_ASPECT_RATIO = 393 / 279;
@@ -34,17 +34,17 @@ const COPY: Record<
   worker: {
     title: "출근은 보통 언제하시나요?",
     description: "출근하는 날 중 가장 일찍 출발하는 날 기준으로 알려주세요.",
-    notice: "출근 10분 전에\n오늘의 노선을 알려드릴게요",
+    notice: "출근 10분 전에\n오늘의 노선을 알려드릴게요.",
   },
   student: {
     title: "등교는 보통 언제하시나요?",
     description: "등교하는 날 중 가장 일찍 출발하는 날 기준으로 알려주세요.",
-    notice: "등교 10분 전에\n오늘의 노선을 알려드릴게요",
+    notice: "등교 10분 전에\n오늘의 노선을 알려드릴게요.",
   },
   other: {
     title: "보통 언제 출발하시나요?",
     description: "이동하는 날 중 가장 일찍 출발하는 날 기준으로 알려주세요.",
-    notice: "출발 10분 전에\n오늘의 노선을 알려드릴게요",
+    notice: "출발 10분 전에\n오늘의 노선을 알려드릴게요.",
   },
 };
 

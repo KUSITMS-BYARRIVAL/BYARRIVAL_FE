@@ -146,7 +146,7 @@ describe("ArchiveList", () => {
 
   it("원문이 사라진 기사는 요약 대신 '삭제된 기사예요'를 보여준다", async () => {
     await renderList({ articles: [article(1, { available: false })] });
-    expect(screen.getByText("삭제된 기사예요")).toBeOnTheScreen();
+    expect(screen.getByText("삭제된 기사예요.")).toBeOnTheScreen();
     expect(screen.queryByText("요약 1")).toBeNull();
   });
 

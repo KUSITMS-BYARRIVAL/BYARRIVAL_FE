@@ -94,7 +94,7 @@ describe("ProfileEditScreen", () => {
     await user.clear(screen.getByLabelText("이름"));
     await user.type(screen.getByLabelText("이름"), "출근!");
     expect(
-      screen.getByText("한글, 영문, 숫자만 쓸 수 있어요"),
+      screen.getByText("한글, 영문, 숫자만 쓸 수 있어요."),
     ).toBeOnTheScreen();
     expect(saveButton()).toBeDisabled();
   });

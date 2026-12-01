@@ -23,7 +23,7 @@ import {
 
 const TITLE = "요일별 출근 시간";
 const NO_COMMUTE_DAY_MESSAGE =
-  "이동하는 요일이 있어야 출근 시간을 바꿀 수 있어요";
+  "이동하는 요일이 있어야 출근 시간을 바꿀 수 있어요.";
 
 type Target = "base" | Weekday;
 

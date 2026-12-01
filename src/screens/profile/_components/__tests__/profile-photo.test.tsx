@@ -121,7 +121,7 @@ describe("ProfilePhoto", () => {
     await user.press(screen.getByRole("button", { name: "앨범에서 선택" }));
     await waitFor(() =>
       expect(useToastStore.getState().toast?.message).toBe(
-        "사진을 불러오지 못했어요",
+        "사진을 불러오지 못했어요.",
       ),
     );
     expect(mockChange).not.toHaveBeenCalled();

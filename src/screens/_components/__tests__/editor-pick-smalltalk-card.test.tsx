@@ -55,7 +55,7 @@ describe("EditorPickSmalltalkCard", () => {
         onBookmarkPress={onBookmarkPress}
       />,
     );
-    expect(screen.getByText("삭제된 기사예요")).toBeOnTheScreen();
+    expect(screen.getByText("삭제된 기사예요.")).toBeOnTheScreen();
     expect(screen.queryByText(SMALLTALK.newsTitle)).not.toBeOnTheScreen();
     await user.press(screen.getByText(SMALLTALK.question));
     expect(onPress).not.toHaveBeenCalled();

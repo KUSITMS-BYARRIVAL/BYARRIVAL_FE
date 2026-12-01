@@ -58,7 +58,7 @@ describe("SmalltalkScreen", () => {
   it("불러오는 중에는 카드를 보여주지 않는다", async () => {
     mockQuery.mockReturnValue({ data: undefined, isPending: true });
     await render(<SmalltalkScreen />);
-    expect(screen.queryByText("오늘의 스몰토크를 준비하고 있어요")).toBeNull();
+    expect(screen.queryByText("오늘의 스몰토크를 준비하고 있어요.")).toBeNull();
     expect(screen.queryAllByRole("button", { name: "북마크" })).toHaveLength(0);
   });
 
@@ -66,7 +66,7 @@ describe("SmalltalkScreen", () => {
     withSmalltalks([]);
     await render(<SmalltalkScreen />);
     expect(
-      screen.getByText("오늘의 스몰토크를 준비하고 있어요"),
+      screen.getByText("오늘의 스몰토크를 준비하고 있어요."),
     ).toBeOnTheScreen();
   });
 

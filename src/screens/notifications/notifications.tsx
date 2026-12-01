@@ -37,7 +37,9 @@ export function NotificationsScreen() {
   const handleReadAll = () =>
     markAllRead(undefined, {
       onSuccess: () =>
-        useToastStore.getState().showToast({ message: "모두 읽음 처리했어요" }),
+        useToastStore
+          .getState()
+          .showToast({ message: "모두 읽음 처리했어요." }),
     });
 
   return (
@@ -90,7 +92,7 @@ export function NotificationsScreen() {
         ListEmptyComponent={
           data ? (
             <Text className="pt-10 text-center text-secondary text-body2-m">
-              아직 받은 알림이 없어요
+              아직 받은 알림이 없어요.
             </Text>
           ) : isPending ? (
             <NotificationsSkeleton />

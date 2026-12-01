@@ -91,7 +91,7 @@ describe("InterestsScreen", () => {
     useOnboardingStore.setState({ interests: ["tech"] });
     await render(<InterestsScreen />);
     expect(
-      screen.getByText("관심 분야 목록을 불러오는 중이에요"),
+      screen.getByText("관심 분야 목록을 불러오는 중이에요."),
     ).toBeOnTheScreen();
     expect(screen.getByRole("button", { name: "다음으로" })).toBeDisabled();
   });

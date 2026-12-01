@@ -53,7 +53,7 @@ export function EditorPickSmalltalkCard({
               numberOfLines={1}
               className="flex-1 text-on-fill-muted text-caption1-r"
             >
-              {isDeleted ? "삭제된 기사예요" : newsTitle}
+              {isDeleted ? "삭제된 기사예요." : newsTitle}
             </Text>
           </View>
           <Bubble text={question} />

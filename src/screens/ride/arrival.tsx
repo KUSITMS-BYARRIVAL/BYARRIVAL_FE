@@ -85,7 +85,7 @@ export function ArrivalScreen() {
     isSharingRef.current = true;
     track("share_click", { share_type: "arrival_card" });
     const showFailToast = () =>
-      useToastStore.getState().showToast({ message: "공유하지 못했어요" });
+      useToastStore.getState().showToast({ message: "공유하지 못했어요." });
     try {
       if (!(await Sharing.isAvailableAsync())) {
         showFailToast();
@@ -166,7 +166,7 @@ export function ArrivalScreen() {
                 <ButtonCard title="오늘 다른 사람들이 많이 읽은 뉴스 TOP 3">
                   {/* [임시] 집계 중 모양이 시안에 없어 홈과 같은 문구만 둔다 */}
                   <Text className="px-5 py-4 text-tertiary text-body2-m">
-                    데이터를 집계중입니다
+                    데이터를 집계중입니다.
                   </Text>
                 </ButtonCard>
               )}

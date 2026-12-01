@@ -25,7 +25,7 @@ export function QuizResultScreen() {
   // 완독한 기사가 없으면 서버가 문제를 내지 않는다 (total 0)
   const message =
     total === 0
-      ? "오늘은 풀 퀴즈가 없어요"
+      ? "오늘은 풀 퀴즈가 없어요."
       : correct === total
         ? "모두 맞혔어요!"
         : `${correct}문제 맞혔어요!`;

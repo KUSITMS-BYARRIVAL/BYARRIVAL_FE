@@ -16,7 +16,7 @@ import { ONBOARDING_STEPS, PRIVACY_NOTE } from "./_constants";
 
 // 화면설계서 ONB-09 T1~T3: 학생만 희망 직무로 묻는다
 // 학생 설명은 설계서 T2의 긴 문구 대신 Figma(UT_Onboarding_Step6_직군)대로 직장인과 같은 문구를 쓴다
-const DESCRIPTION = "직군에 맞는 뉴스와 출근길 콘텐츠를 추천해 드려요";
+const DESCRIPTION = "직군에 맞는 뉴스와 출근길 콘텐츠를 추천해 드려요.";
 const TITLE: Record<UserType, string> = {
   worker: "어떤 일을 하고 계신가요?",
   student: "어떤 직무를 희망하시나요?",
@@ -67,7 +67,7 @@ export function JobGroupScreen() {
               jobGroup ? "text-brand" : "text-tertiary",
             )}
           >
-            {jobGroup ? "1개 선택됨" : "직군을 하나 골라 주세요"}
+            {jobGroup ? "1개 선택됨" : "직군을 하나 골라 주세요."}
           </Text>
           {/* 단일 선택: 다른 직군을 누르면 선택이 바뀐다 */}
           <View

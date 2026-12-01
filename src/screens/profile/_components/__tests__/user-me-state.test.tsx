@@ -24,7 +24,7 @@ describe("UserMeState", () => {
 
     await renderState();
 
-    expect(screen.getByText("내 정보를 불러오는 중이에요")).toBeTruthy();
+    expect(screen.getByText("내 정보를 불러오는 중이에요.")).toBeTruthy();
     expect(screen.queryByText(/내 닉네임/)).toBeNull();
   });
 
@@ -35,7 +35,7 @@ describe("UserMeState", () => {
     await renderState();
     await fireEvent.press(screen.getByText("다시 시도"));
 
-    expect(screen.getByText("내 정보를 불러오지 못했어요")).toBeTruthy();
+    expect(screen.getByText("내 정보를 불러오지 못했어요.")).toBeTruthy();
     expect(refetch).toHaveBeenCalledTimes(1);
   });
 
@@ -49,7 +49,7 @@ describe("UserMeState", () => {
     await renderState();
 
     expect(screen.getByText("내 닉네임 홍길동")).toBeTruthy();
-    expect(screen.queryByText("내 정보를 불러오지 못했어요")).toBeNull();
+    expect(screen.queryByText("내 정보를 불러오지 못했어요.")).toBeNull();
   });
 
   it("데이터가 있으면 children에 me를 넘겨 그린다", async () => {

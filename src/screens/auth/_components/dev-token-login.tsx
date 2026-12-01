@@ -42,7 +42,7 @@ export function DevTokenLogin() {
       });
     } catch {
       await clearSession();
-      showToast({ message: "토큰으로 로그인하지 못했어요" });
+      showToast({ message: "토큰으로 로그인하지 못했어요." });
     }
   };
 

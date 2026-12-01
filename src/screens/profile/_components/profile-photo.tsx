@@ -35,7 +35,7 @@ export function ProfilePhoto({
       const image = await pickSquareImage();
       if (image) onPick(image);
     } catch {
-      showToast({ message: "사진을 불러오지 못했어요" });
+      showToast({ message: "사진을 불러오지 못했어요." });
     }
   };
 

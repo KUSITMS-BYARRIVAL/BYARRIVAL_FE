@@ -52,7 +52,7 @@ describe("RegionPicker", () => {
 
     await renderPicker();
 
-    expect(screen.getByText("지역 목록을 불러오는 중이에요")).toBeTruthy();
+    expect(screen.getByText("지역 목록을 불러오는 중이에요.")).toBeTruthy();
   });
 
   it("실패하면 '다시 시도'를 눌러 refetch를 호출한다", async () => {
@@ -98,7 +98,7 @@ describe("RegionPicker", () => {
     await renderPicker({ query: "   " });
 
     expect(screen.getByText("강남구")).toBeTruthy();
-    expect(screen.queryByText("검색 결과가 없어요")).toBeNull();
+    expect(screen.queryByText("검색 결과가 없어요.")).toBeNull();
   });
 
   it("검색 중이 아니면 aboveList를 보여준다", async () => {

@@ -16,7 +16,7 @@ export function UserMeState({ children }: UserMeStateProps) {
   if (isPending) {
     return (
       <Text className="py-10 text-center text-tertiary text-body1-m">
-        내 정보를 불러오는 중이에요
+        내 정보를 불러오는 중이에요.
       </Text>
     );
   }
@@ -25,7 +25,7 @@ export function UserMeState({ children }: UserMeStateProps) {
     return (
       <View className="items-center gap-3 py-10">
         <Text className="text-center text-tertiary text-body1-m">
-          내 정보를 불러오지 못했어요
+          내 정보를 불러오지 못했어요.
         </Text>
         <TextButton label="다시 시도" onPress={() => refetch()} />
       </View>

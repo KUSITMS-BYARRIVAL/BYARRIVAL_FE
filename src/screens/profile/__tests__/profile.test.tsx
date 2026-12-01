@@ -101,7 +101,7 @@ describe("ProfileScreen", () => {
   it("내 정보를 불러오는 중이면 안내를 보여준다", async () => {
     mockMe = undefined;
     await render(<ProfileScreen />);
-    expect(screen.getByText("내 정보를 불러오는 중이에요")).toBeOnTheScreen();
+    expect(screen.getByText("내 정보를 불러오는 중이에요.")).toBeOnTheScreen();
   });
 
   it("닉네임 옆 연필을 누르면 프로필 수정 화면으로 간다", async () => {

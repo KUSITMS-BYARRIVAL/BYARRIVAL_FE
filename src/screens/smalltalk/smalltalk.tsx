@@ -73,7 +73,7 @@ export function SmalltalkScreen() {
         ) : smalltalks.length === 0 ? (
           // [임시] Empty UI 시안이 없어 문구만 보여준다 (조회 실패도 전역 토스트 후 여기로)
           <Text className="py-10 text-center text-tertiary text-body2-m">
-            오늘의 스몰토크를 준비하고 있어요
+            오늘의 스몰토크를 준비하고 있어요.
           </Text>
         ) : (
           <View className="gap-3.5 px-5">

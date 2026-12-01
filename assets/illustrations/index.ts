@@ -5,14 +5,12 @@ export { default as ArrivalShareBearIllustration } from "./arrival-share-bear.sv
 export { default as ArrivalShareIconIllustration } from "./arrival-share-icon.svg";
 export { default as ArrivalSubwayIllustration } from "./arrival-subway.svg";
 export { default as AssetBagIllustration } from "./asset-bag.svg";
-export { default as AssetHandleIllustration } from "./asset-handle.svg";
 export { default as AssetSubwayIllustration } from "./asset-subway.svg";
 export { default as AssetSuitIllustration } from "./asset-suit.svg";
 export { default as BearCelebrateIllustration } from "./bear-celebrate.svg";
 export { default as BearCelebrateOtherIllustration } from "./bear-celebrate-other.svg";
 export { default as BearCelebrateStudentIllustration } from "./bear-celebrate-student.svg";
 export { default as BearMagnifierIllustration } from "./bear-magnifier.svg";
-export { default as BuildingIllustration } from "./building.svg";
 export { default as ConditionFaceCloudyIllustration } from "./condition-face-cloudy.svg";
 export { default as ConditionFaceDefaultIllustration } from "./condition-face-default.svg";
 export { default as ConditionFaceRainIllustration } from "./condition-face-rain.svg";

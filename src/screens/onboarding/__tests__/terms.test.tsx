@@ -136,7 +136,7 @@ describe("TermsScreen", () => {
     });
     const user = userEvent.setup();
     await render(<TermsScreen />);
-    expect(screen.getByText("약관을 불러오지 못했어요")).toBeOnTheScreen();
+    expect(screen.getByText("약관을 불러오지 못했어요.")).toBeOnTheScreen();
     expect(next()).toBeDisabled();
     await user.press(screen.getByRole("button", { name: "다시 시도" }));
     expect(refetch).toHaveBeenCalledTimes(1);
