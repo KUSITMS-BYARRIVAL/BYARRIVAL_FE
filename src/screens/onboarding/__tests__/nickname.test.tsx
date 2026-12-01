@@ -1,6 +1,7 @@
 import { render, screen, userEvent } from "@testing-library/react-native";
 import { router } from "expo-router";
 
+import { useDialogStore } from "@/stores/dialog-store";
 import { useOnboardingStore } from "@/stores/onboarding-store";
 import { useToastStore } from "@/stores/toast-store";
 
@@ -10,7 +11,12 @@ jest.mock("react-native-safe-area-context", () => ({
   useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
 }));
 jest.mock("expo-router", () => ({
-  router: { back: jest.fn(), push: jest.fn() },
+  router: { push: jest.fn() },
+  useFocusEffect: jest.fn(),
+}));
+const mockLogout = jest.fn();
+jest.mock("@/hooks/mutations/use-logout", () => ({
+  useLogout: () => ({ mutate: mockLogout, isPending: false }),
 }));
 
 let mockUpdateError: { code: string; message: string } | null = null;
@@ -82,6 +88,19 @@ describe("NicknameScreen", () => {
     await render(<NicknameScreen />);
     expect(screen.getByText("출근러님,")).toBeOnTheScreen();
     expect(nextButton()).toBeDisabled();
+  });
+
+  it("뒤로가기를 누르면 확인 다이얼로그를 띄우고, 확인하면 로그아웃한다", async () => {
+    const user = userEvent.setup();
+    await render(<NicknameScreen />);
+    await user.press(screen.getByLabelText("뒤로가기"));
+
+    const { options } = useDialogStore.getState();
+    expect(options?.title).toBe("로그인 화면으로 돌아갈까요?");
+    expect(mockLogout).not.toHaveBeenCalled();
+
+    options?.onConfirm();
+    expect(mockLogout).toHaveBeenCalledTimes(1);
   });
 
   it("입력한 닉네임을 미리보기에 바로 반영하고 다음 버튼을 활성화한다", async () => {
