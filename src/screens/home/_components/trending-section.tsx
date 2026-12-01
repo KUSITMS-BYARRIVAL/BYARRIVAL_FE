@@ -101,7 +101,7 @@ export function TrendingSection({
               key={article.url}
               rank={i + 1}
               title={article.title}
-              subtext={`오늘 ${route} ${person} ${article.viewers.toLocaleString("ko-KR")}명이 보고 있어요.`}
+              subtext={`오늘 ${route} ${person} ${article.viewers.toLocaleString("ko-KR")}명이 보고 있어요`}
               isLive
               hasArrow={false}
               rankTone="brand"

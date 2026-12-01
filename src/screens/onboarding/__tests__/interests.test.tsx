@@ -55,7 +55,7 @@ beforeEach(() => {
 describe("InterestsScreen", () => {
   it("아무것도 고르지 않으면 안내 문구를 보여주고 다음 버튼을 막는다", async () => {
     await render(<InterestsScreen />);
-    expect(screen.getByText("1개 이상 골라주세요.")).toBeOnTheScreen();
+    expect(screen.getByText("1개 이상 골라주세요")).toBeOnTheScreen();
     expect(screen.getByRole("button", { name: "다음으로" })).toBeDisabled();
   });
 

@@ -150,7 +150,7 @@ export function NicknameScreen() {
                 reset();
               }}
               maxLength={NICKNAME_MAX_LENGTH}
-              placeholder="닉네임을 입력하세요."
+              placeholder="닉네임을 입력하세요"
               error={!!errorMessage}
               helperText={errorMessage ?? "예시: 출근러, 김철수, 아침형인간"}
               accessibilityLabel="닉네임"

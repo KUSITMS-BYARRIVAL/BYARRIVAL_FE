@@ -105,7 +105,7 @@ export function TrendingScreen() {
                   rank={article.rank}
                   title={article.title}
                   // [임시] cartedUserCount는 '담은 사람 수'인데 문구는 '보고 있어요' — 기획 확인 전
-                  subtext={`오늘 ${route} ${person} ${article.cartedUserCount.toLocaleString("ko-KR")}명이 보고 있어요.`}
+                  subtext={`오늘 ${route} ${person} ${article.cartedUserCount.toLocaleString("ko-KR")}명이 보고 있어요`}
                   isLive
                   hasArrow={false}
                   rankTone={article.rank <= 3 ? "brand" : "mono"}

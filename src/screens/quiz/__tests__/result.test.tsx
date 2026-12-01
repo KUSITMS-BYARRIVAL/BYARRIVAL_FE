@@ -46,7 +46,7 @@ describe("QuizResultScreen", () => {
   it("낸 문제가 없으면 풀 퀴즈가 없었다고 알린다", async () => {
     withResult(0, 0);
     await render(<QuizResultScreen />);
-    expect(screen.getByText("오늘은 풀 퀴즈가 없어요")).toBeOnTheScreen();
+    expect(screen.getByText("오늘은 풀 퀴즈가 없어요.")).toBeOnTheScreen();
   });
 
   it("결과를 받기 전에는 0/0을 보여주지 않는다", async () => {

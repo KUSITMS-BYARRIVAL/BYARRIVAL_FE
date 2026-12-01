@@ -84,7 +84,7 @@ export function InterestsScreen() {
               accessibilityLiveRegion="polite"
               className="h-[31px] px-5 text-brand text-body2-m"
             >
-              {count > 0 ? `${count}개 선택됨` : "1개 이상 골라주세요."}
+              {count > 0 ? `${count}개 선택됨` : "1개 이상 골라주세요"}
             </Text>
             <View className="gap-2 px-5">
               {ROWS.map((row) => (
