@@ -95,6 +95,7 @@ function ProfileEditForm({ me }: { me: UserMeResponse }) {
               resetNicknameError();
             }}
             maxLength={NICKNAME_MAX_LENGTH}
+            editable={!isSaving}
             placeholder="출근길"
             error={!!errorMessage}
             helperText={errorMessage ?? undefined}
