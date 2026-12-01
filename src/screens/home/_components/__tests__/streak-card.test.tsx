@@ -29,19 +29,23 @@ describe("StreakCard", () => {
     expect(onPress).toHaveBeenCalledTimes(1);
   });
 
-  it.each(["worker", "student", "other"] as const)(
-    "%s 유형이면 그 유형의 곰을 보여준다",
-    async (userType) => {
-      await render(
-        <StreakCard
-          nickname="출근러"
-          route="출근길"
-          userType={userType}
-          streakDays={0}
-          longestDays={0}
-        />,
-      );
-      expect(screen.getByTestId(`streak-bear-${userType}`)).toBeOnTheScreen();
-    },
-  );
+  it.each([
+    ["worker", require("@/assets/lottie/bear_worker_bounce.json")],
+    ["student", require("@/assets/lottie/bear_home_student_bounce.json")],
+    ["other", require("@/assets/lottie/bear_home_other_bounce.json")],
+  ] as const)("%s 유형이면 그 유형의 곰을 보여준다", async (userType, bear) => {
+    await render(
+      <StreakCard
+        nickname="출근러"
+        route="출근길"
+        userType={userType}
+        streakDays={0}
+        longestDays={0}
+      />,
+    );
+    expect(screen.getByTestId(`streak-bear-${userType}`)).toHaveProp(
+      "source",
+      bear,
+    );
+  });
 });
