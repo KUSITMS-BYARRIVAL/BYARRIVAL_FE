@@ -71,10 +71,10 @@ describe("ArchiveScreen", () => {
     expect(screen.queryByText("기사 1")).toBeNull();
     expect(
       screen.getByText(
-        "아직 담은 기사가 없어요.\n읽다가 북마크를 눌러 담아보세요",
+        "아직 담은 기사가 없어요.\n읽다가 북마크를 눌러 담아보세요.",
       ),
     ).toBeOnTheScreen();
-    expect(useToastStore.getState().toast?.message).toBe("삭제했어요");
+    expect(useToastStore.getState().toast?.message).toBe("삭제했어요.");
   });
 
   it("되돌리기를 누르면 바로 다시 보여주고, 삭제가 끝난 뒤에 restore를 보낸다", async () => {

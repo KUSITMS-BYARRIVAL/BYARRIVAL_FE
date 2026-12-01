@@ -140,7 +140,7 @@ describe("NotificationsScreen", () => {
 
     await waitFor(() =>
       expect(useToastStore.getState().toast?.message).toBe(
-        "모두 읽음 처리했어요",
+        "모두 읽음 처리했어요.",
       ),
     );
     await waitFor(() =>
@@ -171,7 +171,7 @@ describe("NotificationsScreen", () => {
     await renderScreen();
 
     expect(
-      await screen.findByText("아직 받은 알림이 없어요"),
+      await screen.findByText("아직 받은 알림이 없어요."),
     ).toBeOnTheScreen();
   });
 });

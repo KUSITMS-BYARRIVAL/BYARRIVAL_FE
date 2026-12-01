@@ -81,7 +81,7 @@ describe("TrendingSection", () => {
   it("보고 있는 사람 수를 천 단위로 구분해 보여준다", async () => {
     await renderSection();
     expect(
-      screen.getByText("오늘 출근길 직장인 1,234명이 보고 있어요"),
+      screen.getByText("오늘 출근길 직장인 1,234명이 보고 있어요."),
     ).toBeOnTheScreen();
   });
 
@@ -133,9 +133,9 @@ describe("TrendingSection", () => {
         { label: "전체", jobGroup: null, isAggregating: true, articles: [] },
       ],
     });
-    expect(screen.queryByText("데이터를 집계중입니다")).toBeNull();
+    expect(screen.queryByText("데이터를 집계중입니다.")).toBeNull();
     await user.press(allChip());
-    expect(screen.getByText("데이터를 집계중입니다")).toBeOnTheScreen();
+    expect(screen.getByText("데이터를 집계중입니다.")).toBeOnTheScreen();
     expect(screen.queryByText("직군 기사 1")).toBeNull();
     expect(jobGroupChip()).toBeOnTheScreen();
     expect(allChip()).toBeOnTheScreen();

@@ -127,7 +127,7 @@ describe("ProfileTravelTimeScreen", () => {
     await wait();
     expect(mockReplaceWeekly).not.toHaveBeenCalled();
     expect(useToastStore.getState().toast?.message).toBe(
-      "이동하는 요일이 하루 이상 있어야 저장돼요",
+      "이동하는 요일이 하루 이상 있어야 저장돼요.",
     );
   });
 });

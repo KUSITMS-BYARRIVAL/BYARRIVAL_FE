@@ -60,7 +60,7 @@ export function RegionPicker({
     if (isPending) {
       return (
         <Text className="py-10 text-center text-tertiary text-body1-m">
-          지역 목록을 불러오는 중이에요
+          지역 목록을 불러오는 중이에요.
         </Text>
       );
     }
@@ -68,7 +68,7 @@ export function RegionPicker({
       return (
         <View className="items-center gap-3 py-10">
           <Text className="text-center text-tertiary text-body1-m">
-            지역 목록을 불러오지 못했어요
+            지역 목록을 불러오지 못했어요.
           </Text>
           <TextButton label="다시 시도" onPress={() => refetch()} />
         </View>
@@ -86,7 +86,7 @@ export function RegionPicker({
         >
           {results.length === 0 ? (
             <Text className="py-10 text-center text-tertiary text-body1-m">
-              검색 결과가 없어요
+              검색 결과가 없어요.
             </Text>
           ) : (
             results.map((item) => (

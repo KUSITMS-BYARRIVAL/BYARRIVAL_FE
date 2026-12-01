@@ -26,7 +26,7 @@ const TITLE = "요일별 이동 시간";
 // +/- 를 연달아 누르는 동안은 화면에만 반영하고, 멈춘 뒤 한 번만 저장한다
 const SAVE_DELAY_MS = 600;
 const DEFAULT_MINUTES = 30;
-const NO_COMMUTE_DAY_MESSAGE = "이동하는 요일이 하루 이상 있어야 저장돼요";
+const NO_COMMUTE_DAY_MESSAGE = "이동하는 요일이 하루 이상 있어야 저장돼요.";
 
 const describe = (minutes: number) =>
   minutes > 0 ? `약 ${minutes}분` : "쉬는 날";

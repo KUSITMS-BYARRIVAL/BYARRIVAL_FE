@@ -152,7 +152,7 @@ describe("DepartureTimeScreen", () => {
     );
     expect(mockSavePermission).toHaveBeenCalledWith("DENIED");
     expect(useToastStore.getState().toast?.message).toBe(
-      "마이 > 알림에서 언제든 켤 수 있어요",
+      "마이 > 알림에서 언제든 켤 수 있어요.",
     );
   });
 

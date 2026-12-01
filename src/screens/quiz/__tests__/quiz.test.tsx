@@ -260,7 +260,7 @@ describe("QuizScreen", () => {
     await render(<QuizScreen />);
     expect(mockQuizzes).toHaveBeenCalledWith(undefined);
     expect(
-      screen.getByText("지금은 풀 수 있는 퀴즈가 없어요"),
+      screen.getByText("지금은 풀 수 있는 퀴즈가 없어요."),
     ).toBeOnTheScreen();
   });
 });

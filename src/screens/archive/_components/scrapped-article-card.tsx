@@ -65,7 +65,7 @@ export function ScrappedArticleCard({
               <AiIcon color={PALETTE.green[50]} />
             </View>
             <Text className="flex-1 text-secondary text-caption1-m">
-              {isDeleted ? "삭제된 기사예요" : aiSummary}
+              {isDeleted ? "삭제된 기사예요." : aiSummary}
             </Text>
           </View>
         </View>

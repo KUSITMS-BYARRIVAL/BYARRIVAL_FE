@@ -127,14 +127,14 @@ describe("NicknameScreen", () => {
 
   it("1자면 2자 이상 입력하라고 안내한다", async () => {
     await typeNickname("김");
-    expect(screen.getByText("2자 이상 입력해주세요")).toBeOnTheScreen();
+    expect(screen.getByText("2자 이상 입력해주세요.")).toBeOnTheScreen();
     expect(nextButton()).toBeDisabled();
   });
 
   it("특수문자가 있으면 한글·영문·숫자만 쓸 수 있다고 안내한다", async () => {
     await typeNickname("출근러!");
     expect(
-      screen.getByText("한글, 영문, 숫자만 쓸 수 있어요"),
+      screen.getByText("한글, 영문, 숫자만 쓸 수 있어요."),
     ).toBeOnTheScreen();
     expect(nextButton()).toBeDisabled();
   });

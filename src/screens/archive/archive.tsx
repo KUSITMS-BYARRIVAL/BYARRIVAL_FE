@@ -43,7 +43,7 @@ export function ArchiveScreen() {
       },
     );
     useToastStore.getState().showToast({
-      message: "삭제했어요",
+      message: "삭제했어요.",
       label: "되돌리기",
       onLabelPress: () => {
         unhide(scrapId);

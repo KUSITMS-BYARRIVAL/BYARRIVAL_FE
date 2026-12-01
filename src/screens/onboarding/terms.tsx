@@ -104,7 +104,7 @@ export function TermsScreen() {
             // 약관이 없으면 동의할 수 없어 화면에서 바로 다시 받을 수 있게 한다
             <View className="items-center gap-3 py-10">
               <Text className="text-on-fill-muted text-body2-m">
-                약관을 불러오지 못했어요
+                약관을 불러오지 못했어요.
               </Text>
               <Pressable
                 accessibilityRole="button"

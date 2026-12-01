@@ -110,7 +110,7 @@ export function QuizScreen() {
         ) : (
           // 도착하지 않았거나 조회에 실패하면(전역 토스트) 풀 문제가 없다
           <Text className="py-10 text-center text-tertiary text-body1-m">
-            지금은 풀 수 있는 퀴즈가 없어요
+            지금은 풀 수 있는 퀴즈가 없어요.
           </Text>
         )}
       </View>

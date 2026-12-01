@@ -93,7 +93,9 @@ describe("RegionScreen", () => {
   it("목록을 불러오는 중이면 안내 문구를 보여준다", async () => {
     mockRegions = { ...mockRegions, data: undefined, isPending: true };
     await render(<RegionScreen />);
-    expect(screen.getByText("지역 목록을 불러오는 중이에요")).toBeOnTheScreen();
+    expect(
+      screen.getByText("지역 목록을 불러오는 중이에요."),
+    ).toBeOnTheScreen();
   });
 
   it("목록을 불러오지 못하면 다시 시도할 수 있다", async () => {
@@ -168,6 +170,6 @@ describe("RegionScreen", () => {
     const user = userEvent.setup();
     await render(<RegionScreen />);
     await user.type(screen.getByLabelText("지역명 검색"), "뉴욕");
-    expect(screen.getByText("검색 결과가 없어요")).toBeOnTheScreen();
+    expect(screen.getByText("검색 결과가 없어요.")).toBeOnTheScreen();
   });
 });

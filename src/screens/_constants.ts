@@ -158,19 +158,19 @@ export const USER_TYPES: {
   {
     type: "worker",
     title: "직장인",
-    description: "출근길에 읽어요",
+    description: "출근길에 읽어요.",
     Asset: AssetSuitIllustration,
   },
   {
     type: "student",
     title: "학생",
-    description: "등교·통학길에 읽어요",
+    description: "등교·통학길에 읽어요.",
     Asset: AssetBagIllustration,
   },
   {
     type: "other",
     title: "기타",
-    description: "이동하는 시간에 읽어요",
+    description: "이동하는 시간에 읽어요.",
     Asset: AssetSubwayIllustration,
   },
 ];

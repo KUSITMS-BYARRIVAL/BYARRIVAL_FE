@@ -91,7 +91,7 @@ export function TrendingSection({
       {selected?.isAggregating ? (
         <AchievementCard
           title="축하합니다! 당신은 1등 갓생러"
-          description="데이터를 집계중입니다"
+          description="데이터를 집계중입니다."
           userType={userType}
         />
       ) : (
@@ -101,7 +101,7 @@ export function TrendingSection({
               key={article.url}
               rank={i + 1}
               title={article.title}
-              subtext={`오늘 ${route} ${person} ${article.viewers.toLocaleString("ko-KR")}명이 보고 있어요`}
+              subtext={`오늘 ${route} ${person} ${article.viewers.toLocaleString("ko-KR")}명이 보고 있어요.`}
               isLive
               hasArrow={false}
               rankTone="brand"

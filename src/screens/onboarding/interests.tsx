@@ -84,7 +84,7 @@ export function InterestsScreen() {
               accessibilityLiveRegion="polite"
               className="h-[31px] px-5 text-brand text-body2-m"
             >
-              {count > 0 ? `${count}개 선택됨` : "1개 이상 골라주세요"}
+              {count > 0 ? `${count}개 선택됨` : "1개 이상 골라주세요."}
             </Text>
             <View className="gap-2 px-5">
               {ROWS.map((row) => (
@@ -114,13 +114,13 @@ export function InterestsScreen() {
       >
         {isLoadingCategories && (
           <Text className="text-center text-tertiary text-body2-m">
-            관심 분야 목록을 불러오는 중이에요
+            관심 분야 목록을 불러오는 중이에요.
           </Text>
         )}
         {isCategoriesError && (
           <View className="items-center gap-1">
             <Text className="text-center text-tertiary text-body2-m">
-              관심 분야 목록을 불러오지 못했어요
+              관심 분야 목록을 불러오지 못했어요.
             </Text>
             <TextButton label="다시 시도" onPress={() => refetch()} />
           </View>

@@ -10,7 +10,7 @@ const NICKNAME_PATTERN = /^[가-힣ㄱ-ㅎㅏ-ㅣa-zA-Z0-9]*$/;
 /** 통과하면 null, 아니면 안내 문구 */
 export function validateNickname(nickname: string): string | null {
   if (!NICKNAME_PATTERN.test(nickname))
-    return "한글, 영문, 숫자만 쓸 수 있어요";
-  if (nickname.length < NICKNAME_MIN_LENGTH) return "2자 이상 입력해주세요";
+    return "한글, 영문, 숫자만 쓸 수 있어요.";
+  if (nickname.length < NICKNAME_MIN_LENGTH) return "2자 이상 입력해주세요.";
   return null;
 }

@@ -42,7 +42,7 @@ describe("JobGroupScreen", () => {
 
   it("고르기 전에는 안내 문구를 보여주고 다음 버튼을 막는다", async () => {
     await render(<JobGroupScreen />);
-    expect(screen.getByText("직군을 하나 골라 주세요")).toBeOnTheScreen();
+    expect(screen.getByText("직군을 하나 골라 주세요.")).toBeOnTheScreen();
     expect(screen.getByRole("button", { name: "다음으로" })).toBeDisabled();
   });
 

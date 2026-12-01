@@ -87,7 +87,7 @@ function StopContent({ routeId, totalStops, initialStop }: StopContentProps) {
   const confirmStop = () =>
     openDialog({
       title: "운행을 멈출까요?",
-      description: "읽은 기록은 저장돼요",
+      description: "읽은 기록은 저장돼요.",
       confirmLabel: "멈추기",
       onConfirm: () => {
         track("route_exit", {

@@ -20,7 +20,7 @@ import { toHHmm } from "@/types/user/user.mappers";
 
 import { COMMUTE_ILLUSTRATIONS, ONBOARDING_STEPS } from "./_constants";
 
-const DENIED_MESSAGE = "마이 > 알림에서 언제든 켤 수 있어요";
+const DENIED_MESSAGE = "마이 > 알림에서 언제든 켤 수 있어요.";
 
 // Figma 지하철 좌석 일러스트(393×279) 비율
 const ILLUSTRATION_ASPECT_RATIO = 393 / 279;
