@@ -247,6 +247,7 @@ function StopContent({ routeId, totalStops, initialStop }: StopContentProps) {
           // 정거장이 바뀌면 이전 기사는 왼쪽으로 빠지고 새 기사가 오른쪽에서 들어온다 (처음 들어올 땐 화면 전환과 겹쳐 생략)
           <Animated.View
             key={stopNumber}
+            // reanimated Animated.View는 NativeWind className 적용이 확인되지 않아 px-5(20)를 style로 준다
             style={{ paddingHorizontal: 20 }}
             entering={stopNumber === firstStop ? undefined : SlideInRight}
             exiting={SlideOutLeft}
