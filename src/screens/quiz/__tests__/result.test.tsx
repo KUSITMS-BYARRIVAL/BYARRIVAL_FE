@@ -7,6 +7,10 @@ jest.mock("react-native-safe-area-context", () => ({
   useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
 }));
 jest.mock("expo-router", () => ({ router: { dismissTo: jest.fn() } }));
+jest.mock("lottie-react-native", () => {
+  const { View } = jest.requireActual("react-native");
+  return { __esModule: true, default: View };
+});
 jest.mock("@/hooks/queries/use-get-today-route", () => ({
   useGetTodayRoute: () => ({ data: { route: { routeId: 7 } } }),
 }));

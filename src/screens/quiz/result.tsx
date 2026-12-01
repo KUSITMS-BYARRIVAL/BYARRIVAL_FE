@@ -1,8 +1,8 @@
 import { router } from "expo-router";
+import LottieView from "lottie-react-native";
 import { Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { QuizCompleteBearIllustration } from "@/assets/illustrations";
 import { Button } from "@/components/button/button";
 import { LoadingDots } from "@/components/loading-dots/loading-dots";
 import { useGetQuizResult } from "@/hooks/queries/use-get-quiz-result";
@@ -34,9 +34,13 @@ export function QuizResultScreen() {
     <View className="flex-1" style={[BACKGROUND, { paddingTop: top }]}>
       <View className="flex-1 items-center justify-center p-2.5">
         <View className="items-center gap-3.5">
-          <View className="size-[200px] items-center justify-end overflow-hidden rounded-full bg-green-500">
-            <QuizCompleteBearIllustration />
-          </View>
+          {/* 초록 원 배경·원 모양 자르기까지 Lottie에 들어 있다. 한 번 축하하고 반짝이가 있는 마지막 모습으로 멈춘다 */}
+          <LottieView
+            source={require("@/assets/lottie/bear_quiz_complete.json")}
+            autoPlay
+            loop={false}
+            style={{ width: 200, height: 200 }}
+          />
           {/* 결과를 받기 전에는 0/0이 보이지 않게 한다 (실패는 전역 토스트) */}
           {!result ? (
             <LoadingDots />
