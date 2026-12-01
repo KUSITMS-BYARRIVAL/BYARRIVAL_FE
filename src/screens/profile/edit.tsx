@@ -72,7 +72,7 @@ function ProfileEditForm({ me }: { me: UserMeResponse }) {
     <>
       <ScrollView
         className="flex-1"
-        contentContainerClassName="gap-3.5"
+        contentContainerClassName="gap-3.5 pt-5"
         keyboardShouldPersistTaps="handled"
       >
         <View className="items-center">
