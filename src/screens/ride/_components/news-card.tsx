@@ -71,9 +71,13 @@ export function NewsCard({
               {title}
             </Text>
           </View>
-          <View className="flex-row items-center gap-1.5">
+          {/* 요약 줄 수와 상관없이 카드 높이를 맞추려고 2줄 높이로 고정한다 (caption1 12px × 140% × 2) */}
+          <View className="min-h-[34px] flex-row items-center gap-1.5">
             <AiCircleIcon />
-            <Text className="flex-1 text-secondary text-caption1-m">
+            <Text
+              numberOfLines={2}
+              className="flex-1 text-secondary text-caption1-m"
+            >
               {aiSummary}
             </Text>
           </View>
