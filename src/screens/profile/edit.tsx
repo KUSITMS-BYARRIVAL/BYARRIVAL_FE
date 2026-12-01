@@ -54,7 +54,7 @@ function ProfileEditForm({ me }: { me: UserMeResponse }) {
   const isDirty = isNicknameChanged || isPhotoChanged;
   const errorMessage =
     (isNicknameChanged ? validateNickname(trimmed) : null) ?? nicknameError;
-  const canSave = isDirty && !errorMessage && !isSaving;
+  const canSave = isDirty && !errorMessage;
   const leave = useLeaveConfirm(isDirty);
 
   // 성공한 항목은 '바뀌지 않음'으로 되돌리고, 실패한 항목만 화면에 남긴다
@@ -112,6 +112,7 @@ function ProfileEditForm({ me }: { me: UserMeResponse }) {
           size="l"
           color="neutral"
           disabled={!canSave}
+          isLoading={isSaving}
           onPress={handleSave}
         />
       </View>
