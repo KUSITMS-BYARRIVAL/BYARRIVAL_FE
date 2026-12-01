@@ -74,7 +74,11 @@ export function BottomSheet({
       onRequestClose={onClose}
       onDismiss={onDismiss}
     >
-      <View className="flex-1 justify-end">
+      {/* 닫히는 애니메이션 동안에는 버튼·딤이 다시 눌리지 않게 막는다 */}
+      <View
+        className="flex-1 justify-end"
+        pointerEvents={visible ? "auto" : "none"}
+      >
         <Animated.View style={[StyleSheet.absoluteFill, { opacity: progress }]}>
           <Pressable
             accessibilityRole="button"

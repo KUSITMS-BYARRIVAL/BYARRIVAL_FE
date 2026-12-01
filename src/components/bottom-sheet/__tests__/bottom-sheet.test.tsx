@@ -144,5 +144,23 @@ describe("BottomSheet", () => {
       await act(() => jest.runAllTimers());
       expect(screen.getByText("정렬")).toBeOnTheScreen();
     });
+
+    it("닫히는 중에는 버튼·딤을 눌러도 호출하지 않는다", async () => {
+      const onButtonPress = jest.fn();
+      const onClose = jest.fn();
+      const props = { onButtonPress, onClose };
+      const { rerender } = await render(<Sheet {...props} />);
+      await act(() => jest.runAllTimers());
+      await rerender(<Sheet {...props} visible={false} />);
+      await fireEvent.press(screen.getByText("적용"));
+      await fireEvent.press(
+        screen.getByRole("button", {
+          name: "배경 닫기",
+          includeHiddenElements: true,
+        }),
+      );
+      expect(onButtonPress).not.toHaveBeenCalled();
+      expect(onClose).not.toHaveBeenCalled();
+    });
   });
 });
