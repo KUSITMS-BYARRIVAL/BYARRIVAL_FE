@@ -8,7 +8,6 @@ import { ButtonCard } from "@/components/button-card/button-card";
 import { RankingRow } from "@/components/button-card/ranking-row";
 import { Chip } from "@/components/chip/chip";
 import { Header } from "@/components/header/header";
-import { LoadingDots } from "@/components/loading-dots/loading-dots";
 import { useGetMe } from "@/hooks/queries/use-get-me";
 import {
   getPopularQuery,
@@ -17,6 +16,7 @@ import {
 import { track } from "@/lib/analytics";
 import { AchievementCard } from "@/screens/_components/achievement-card";
 import { openArticle, toPopularChipLabel } from "@/screens/_helpers";
+import { TrendingSkeleton } from "@/screens/trending/_components/trending-skeleton";
 import { useCommuteWords } from "@/screens/_hooks/use-commute-words";
 
 export function TrendingScreen() {
@@ -89,7 +89,7 @@ export function TrendingScreen() {
         <View className="px-5">
           {/* 조회 실패(전역 토스트) · 순위 0건이면 빈 카드를 그리지 않는다 */}
           {isPending ? (
-            <LoadingDots className="py-10" />
+            <TrendingSkeleton />
           ) : isAggregating ? (
             <AchievementCard
               title="축하합니다! 당신은 1등 갓생러"
