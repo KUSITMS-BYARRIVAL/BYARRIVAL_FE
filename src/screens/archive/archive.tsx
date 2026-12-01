@@ -5,12 +5,12 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { AlarmButton } from "@/screens/_components/alarm-button";
 import { Header } from "@/components/header/header";
-import { LoadingDots } from "@/components/loading-dots/loading-dots";
 import { Tabs } from "@/components/tabs/tabs";
 import { useDeleteScrap } from "@/hooks/mutations/use-delete-scrap";
 import { useRestoreScrap } from "@/hooks/mutations/use-restore-scrap";
 import { useGetScrapLibrary } from "@/hooks/queries/use-get-scrap-library";
 import { ArchiveList } from "@/screens/archive/_components/archive-list";
+import { ArchiveSkeleton } from "@/screens/archive/_components/archive-skeleton";
 import { ARCHIVE_TABS, type ArchiveTab } from "@/screens/archive/_constants";
 import { useToastStore } from "@/stores/toast-store";
 
@@ -81,7 +81,7 @@ export function ArchiveScreen() {
       </View>
       {/* 조회 실패는 전역 토스트가 알리고, 빈 탭으로 보여준다 */}
       {isLoading ? (
-        <LoadingDots className="flex-1" />
+        <ArchiveSkeleton tab={tab} />
       ) : count === 0 ? (
         // TODO: 빈 화면 디자인 확인 중. 지금은 문구만 둔다.
         <View className="flex-1 items-center justify-center px-5">
