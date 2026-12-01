@@ -3,8 +3,11 @@ import { Animated, View } from "react-native";
 
 import { cn } from "@/lib/cn";
 
-const PULSE_MS = 800;
-const DIM_OPACITY = 0.4;
+const PULSE_MS = 1000;
+const DIM_OPACITY = 0.6;
+// 빨리 끝나는 로딩에서 블록이 번쩍이지 않도록 잠깐 기다렸다가 서서히 나타난다
+const APPEAR_DELAY_MS = 150;
+const FADE_IN_MS = 300;
 
 type SkeletonProps = {
   /** 크기·모양 (예: "h-4 w-32", "size-10 rounded-full") */
@@ -12,23 +15,31 @@ type SkeletonProps = {
 };
 
 export function Skeleton({ className }: SkeletonProps) {
-  const [opacity] = useState(() => new Animated.Value(1));
+  const [opacity] = useState(() => new Animated.Value(0));
 
   useEffect(() => {
-    const animation = Animated.loop(
-      Animated.sequence([
-        Animated.timing(opacity, {
-          toValue: DIM_OPACITY,
-          duration: PULSE_MS,
-          useNativeDriver: true,
-        }),
-        Animated.timing(opacity, {
-          toValue: 1,
-          duration: PULSE_MS,
-          useNativeDriver: true,
-        }),
-      ]),
-    );
+    const animation = Animated.sequence([
+      Animated.delay(APPEAR_DELAY_MS),
+      Animated.timing(opacity, {
+        toValue: 1,
+        duration: FADE_IN_MS,
+        useNativeDriver: true,
+      }),
+      Animated.loop(
+        Animated.sequence([
+          Animated.timing(opacity, {
+            toValue: DIM_OPACITY,
+            duration: PULSE_MS,
+            useNativeDriver: true,
+          }),
+          Animated.timing(opacity, {
+            toValue: 1,
+            duration: PULSE_MS,
+            useNativeDriver: true,
+          }),
+        ]),
+      ),
+    ]);
     animation.start();
     return () => animation.stop();
   }, [opacity]);
