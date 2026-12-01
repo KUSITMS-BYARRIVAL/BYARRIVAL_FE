@@ -10,6 +10,7 @@ import { useGetNotifications } from "@/hooks/queries/use-get-notifications";
 import { useGetUnreadCount } from "@/hooks/queries/use-get-unread-count";
 import { track } from "@/lib/analytics";
 import { Notification } from "@/screens/notifications/_components/notification";
+import { NotificationsSkeleton } from "@/screens/notifications/_components/notifications-skeleton";
 import { NOTIFICATION_TYPES } from "@/screens/notifications/_constants";
 import {
   formatNotificationTime,
@@ -20,7 +21,7 @@ import { useToastStore } from "@/stores/toast-store";
 
 export function NotificationsScreen() {
   const { top, bottom } = useSafeAreaInsets();
-  const { data, hasNextPage, isFetchingNextPage, fetchNextPage } =
+  const { data, isPending, hasNextPage, isFetchingNextPage, fetchNextPage } =
     useGetNotifications();
   const { data: unread } = useGetUnreadCount();
   const { mutate: markRead } = useMarkNotificationRead();
@@ -85,12 +86,14 @@ export function NotificationsScreen() {
             />
           );
         }}
-        // 로딩 · 에러(전역 토스트) 중에는 data가 없어 빈 화면 문구를 띄우지 않는다
+        // 에러(전역 토스트) 중에는 data가 없어 빈 화면 문구를 띄우지 않는다
         ListEmptyComponent={
           data ? (
             <Text className="pt-10 text-center text-secondary text-body2-m">
               아직 받은 알림이 없어요
             </Text>
+          ) : isPending ? (
+            <NotificationsSkeleton />
           ) : undefined
         }
         ListFooterComponent={
