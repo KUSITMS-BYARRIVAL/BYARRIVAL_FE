@@ -6,6 +6,7 @@ import type {
   NotificationPermission,
   OnboardingResponse,
   OnboardingUpdateRequest,
+  ProfileImageFile,
   RegionSidoResponse,
   TermsAgreementRequest,
   TermsResponse,
@@ -82,7 +83,7 @@ export const userService = {
     );
     return res.data.data;
   },
-  changeProfileImage: async (image: { uri: string; mimeType: string }) => {
+  changeProfileImage: async (image: ProfileImageFile) => {
     const form = new FormData();
     // RN의 FormData는 파일을 { uri, name, type } 객체로 받는다
     form.append("image", {

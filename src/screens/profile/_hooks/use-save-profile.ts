@@ -6,10 +6,11 @@ import { useDeleteProfileImage } from "@/hooks/mutations/use-delete-profile-imag
 import { useUpdateMe } from "@/hooks/mutations/use-update-me";
 import { useToastStore } from "@/stores/toast-store";
 import type { ApiError } from "@/types/api";
+import type { ProfileImageFile } from "@/types/user/user.types";
 import { NICKNAME_ERROR_CODE } from "@/utils/validate-nickname";
 
 /** 새 사진 또는 null(기본 이미지로) */
-export type PhotoChange = { uri: string; mimeType: string } | null;
+export type PhotoChange = ProfileImageFile | null;
 
 /** 넘긴(바뀐) 항목만 저장한다 */
 type ProfileChanges = { nickname?: string; photo?: PhotoChange };

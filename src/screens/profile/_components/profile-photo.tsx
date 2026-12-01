@@ -5,14 +5,13 @@ import { CameraIcon } from "@/assets/icons";
 import { BottomSheet } from "@/components/bottom-sheet/bottom-sheet";
 import { pickSquareImage } from "@/lib/pick-image";
 import { useToastStore } from "@/stores/toast-store";
+import type { ProfileImageFile } from "@/types/user/user.types";
 
 import { ProfileAvatar } from "./profile-avatar";
 
-type PickedImage = { uri: string; mimeType: string };
-
 type ProfilePhotoProps = {
   uri: string | null;
-  onPick: (image: PickedImage) => void;
+  onPick: (image: ProfileImageFile) => void;
   onReset: () => void;
   disabled?: boolean;
 };
