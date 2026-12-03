@@ -123,6 +123,13 @@ export const CATEGORY_IMAGES: Record<number, number[]> = {
   ],
 };
 
+// 화면을 그리다 JS 에러가 났을 때 에러 바운더리가 보여주는 화면.
+export const ERROR_FALLBACK = {
+  title: "문제가 발생했어요",
+  description: "잠시 후 다시 시도해 주세요",
+  retryLabel: "다시 시도",
+};
+
 // 사용자 유형별로 '출근' · '출근길' · '직장인' · 탑승권 도착지(To) 문구를 바꾼다
 export const COMMUTE_WORDS: Record<
   UserType,
