@@ -2,7 +2,7 @@
   "expo": {
     "name": "도착까지",
     "slug": "BYARRIVAL",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "byarrival",
@@ -36,7 +36,8 @@
         "expo-splash-screen",
         {
           "backgroundColor": "#55C88F",
-          "image": "./assets/images/splash-transparent.png"
+          "image": "./assets/images/splash-transparent.png",
+          "ios": { "enableFullScreenImage_legacy": true }
         }
       ],
       "expo-image",
