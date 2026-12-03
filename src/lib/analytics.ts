@@ -8,6 +8,10 @@ const POSTHOG_KEY = process.env.EXPO_PUBLIC_POSTHOG_KEY;
 export const posthog = new PostHog(POSTHOG_KEY || "disabled", {
   host: "https://us.i.posthog.com",
   disabled: !POSTHOG_KEY,
+  // console 수집은 기본 꺼짐 — 켜면 에러 바운더리가 잡은 렌더 에러가 두 번 수집된다
+  errorTracking: {
+    autocapture: { uncaughtExceptions: true, unhandledRejections: true },
+  },
 });
 
 export const track = (

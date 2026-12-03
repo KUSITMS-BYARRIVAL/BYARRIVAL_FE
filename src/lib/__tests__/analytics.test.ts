@@ -27,27 +27,36 @@ describe("analytics", () => {
   it("키가 없으면 비활성화 상태로 만든다", () => {
     const { PostHog } = loadAnalytics(undefined);
 
-    expect(PostHog).toHaveBeenCalledWith("disabled", {
-      host: "https://us.i.posthog.com",
-      disabled: true,
-    });
+    expect(PostHog).toHaveBeenCalledWith(
+      "disabled",
+      expect.objectContaining({
+        host: "https://us.i.posthog.com",
+        disabled: true,
+      }),
+    );
   });
 
   it("키가 빈 문자열이어도 비활성화 상태로 만든다", () => {
     const { PostHog } = loadAnalytics("");
 
-    expect(PostHog).toHaveBeenCalledWith("disabled", {
-      host: "https://us.i.posthog.com",
-      disabled: true,
-    });
+    expect(PostHog).toHaveBeenCalledWith(
+      "disabled",
+      expect.objectContaining({
+        host: "https://us.i.posthog.com",
+        disabled: true,
+      }),
+    );
   });
 
-  it("키가 있으면 그 키와 US host로 활성화한다", () => {
+  it("키가 있으면 그 키와 US host로 활성화하고 JS 에러를 자동 수집한다", () => {
     const { PostHog } = loadAnalytics("phc_test");
 
     expect(PostHog).toHaveBeenCalledWith("phc_test", {
       host: "https://us.i.posthog.com",
       disabled: false,
+      errorTracking: {
+        autocapture: { uncaughtExceptions: true, unhandledRejections: true },
+      },
     });
   });
 
